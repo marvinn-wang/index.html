@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASMVN Planning OS v5.0 | Điều Độ & Lập Kế Hoạch Sản Xuất 2W (OR & Man-Hours)</title>
+    <!-- Fonts: Inter & Plus Jakarta Sans with tabular-nums support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        factory: {
+                            bg: '#F1F5F9',
+                            card: '#FFFFFF',
+                            border: '#E2E8F0',
+                            text: '#0F172A',
+                            muted: '#64748B',
+                            cobalt: '#1D4ED8',
+                            cobaltHover: '#1E40AF',
+                            ready: '#10B981',
+                            pending: '#F59E0B',
+                            overload: '#EF4444',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .bg-industrial-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-factory-cobalt selection:text-white">
+
+    <!-- =====================================================================
+         AUTHENTICATION, REGISTRATION & CUSTOM DOMAIN PORTAL
+    ====================================================================== -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#0F172A] bg-industrial-grid">
+        <div class="w-full max-w-5xl bg-white rounded-3xl border border-slate-200/80 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Industrial Brand & Live Plant Status -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-5 relative z-10">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-[#1D4ED8] flex items-center justify-center font-display font-extrabold text-lg text-white shadow-lg shadow-blue-600/30">
+                                AS
+                            </div>
+                            <div>
+                                <div class="font-display font-extrabold text-lg tracking-tight leading-none">AIRSPEED MFG</div>
+                                <div class="text-[11px] font-semibold tracking-wider text-blue-300 uppercase mt-1">Vietnam Plant OS • v5.0</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold border border-emerald-500/30 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Workspace Domain:</span>
+                        <span id="login-domain-display" class="font-mono font-bold text-blue-300">planning.airspeed-vn.internal</span>
+                    </div>
+
+                    <div class="space-y-2.5 pt-1">
+                        <h1 class="font-display font-bold text-xl sm:text-2xl leading-snug text-white">
+                            Hệ Thống Điều Độ Sản Xuất 2 Tuần (OR & Man-Hours)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Tự thiết lập Line & số nhân sự, tự nhập giờ làm tiêu chuẩn & giờ tăng ca, tạo LSX hàng loạt từ Excel và điều độ Gantt Chart 1W/2W theo Output Rate (OR).
+                        </p>
+                    </div>
+
+                    <!-- Mini Live Plant Metrics -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-2 tabular-nums">
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase text-slate-400 font-bold">Chuyền hoạt động</div>
+                            <div class="text-lg font-display font-extrabold text-white mt-0.5">4 Lines <span class="text-xs font-normal text-emerald-400">(72 NS)</span></div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase text-slate-400 font-bold">Khung hoạch định</div>
+                            <div class="text-lg font-display font-extrabold text-blue-300 mt-0.5">2 Tuần <span class="text-xs font-normal text-slate-400">(14 ngày)</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between tabular-nums relative z-10">
+                    <span>Server: <strong class="text-slate-200">ASMVN-CLOUD-01</strong></span>
+                    <span id="login-clock">Đang tải...</span>
+                </div>
+            </div>
+
+            <!-- Right Auth & Domain/Account Registration Tabs -->
+            <div class="lg:col-span-7 p-6 sm:p-8 space-y-5">
+                <!-- Mode Switcher: Login vs Register Account/Domain -->
+                <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                    <div class="flex gap-2">
+                        <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white transition-all">
+                            Đăng nhập Vận hành
+                        </button>
+                        <button type="button" onclick="switchAuthTab('register')" id="auth-tab-register" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-all">
+                            Đăng ký Tài khoản & Tên miền
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PANEL A: LOGIN -->
+                <div id="auth-panel-login" class="space-y-5">
+                    <!-- Quick 1-Tap Role Login -->
+                    <div class="space-y-2">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Đăng nhập nhanh theo vai trò xưởng (1 chạm)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" onclick="quickRoleLogin('planner')" class="p-3 rounded-xl border border-[#E2E8F0] hover:border-[#1D4ED8] bg-[#F8FAFC] hover:bg-blue-50/60 text-left transition-all group">
+                                <div class="text-xs font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Production Planner</div>
+                                <div class="text-[11px] text-[#64748B] mt-0.5">Marvin • Điều độ 2W</div>
+                            </button>
+                            <button type="button" onclick="quickRoleLogin('manager')" class="p-3 rounded-xl border border-[#E2E8F0] hover:border-[#1D4ED8] bg-[#F8FAFC] hover:bg-blue-50/60 text-left transition-all group">
+                                <div class="text-xs font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Plant Manager</div>
+                                <div class="text-[11px] text-[#64748B] mt-0.5">Quản đốc • Set Line/OT</div>
+                            </button>
+                            <button type="button" onclick="quickRoleLogin('warehouse')" class="p-3 rounded-xl border border-[#E2E8F0] hover:border-[#1D4ED8] bg-[#F8FAFC] hover:bg-blue-50/60 text-left transition-all group">
+                                <div class="text-xs font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Warehouse (NK/PX)</div>
+                                <div class="text-[11px] text-[#64748B] mt-0.5">Thủ kho • Vật tư & Xuất</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center">
+                        <div class="flex-grow border-t border-[#E2E8F0]"></div>
+                        <span class="px-3 text-[11px] font-semibold uppercase text-[#64748B]">Hoặc đăng nhập bằng tài khoản đã tạo</span>
+                        <div class="flex-grow border-t border-[#E2E8F0]"></div>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleStandardLogin(event)" class="space-y-4">
+                        <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-600"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="login-username" class="block text-xs font-bold text-[#0F172A] mb-1">Tên đăng nhập / Email *</label>
+                                <input type="text" id="login-username" required placeholder="vd: marvin.plan" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm text-[#0F172A] focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15">
+                            </div>
+                            <div>
+                                <label for="login-password" class="block text-xs font-bold text-[#0F172A] mb-1">Mật khẩu *</label>
+                                <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm text-[#0F172A] focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs">
+                            <label class="inline-flex items-center gap-2 text-[#64748B] cursor-pointer">
+                                <input type="checkbox" id="login-remember" checked class="rounded border-slate-300 text-[#1D4ED8]">
+                                <span>Duy trì đăng nhập trên trình duyệt</span>
+                            </label>
+                            <span class="text-slate-400 font-mono">Pass mặc định: 123456</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all">
+                            Vào Hệ Thống Điều Độ Sản Xuất
+                        </button>
+                    </form>
+                </div>
+
+                <!-- PANEL B: REGISTER NEW ACCOUNT & WORKSPACE SUBDOMAIN -->
+                <div id="auth-panel-register" class="hidden space-y-4">
+                    <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-[#0F172A] mb-1">Họ và tên nhân sự *</label>
+                                <input type="text" id="reg-fullname" required placeholder="VD: Nguyễn Hoàng Nam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[#0F172A] mb-1">Vai trò bộ phận *</label>
+                                <select id="reg-role" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm font-semibold">
+                                    <option value="Production Planner">Production Planner (Kế hoạch)</option>
+                                    <option value="Plant Manager">Plant Manager (Quản đốc xưởng)</option>
+                                    <option value="Warehouse NK/PX">Warehouse (Kho NK/PX)</option>
+                                    <option value="Line Leader">Line Leader (Tổ trưởng chuyền)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-[#0F172A] mb-1">Đăng ký Tên miền Workspace (Subdomain nội bộ / Cloud) *</label>
+                            <div class="flex rounded-xl border border-[#E2E8F0] overflow-hidden focus-within:border-[#1D4ED8]">
+                                <input type="text" id="reg-subdomain" required value="asmvn-plant1" placeholder="ten-nha-may" class="flex-1 px-3.5 py-2.5 text-sm font-mono font-bold text-[#1D4ED8] focus:outline-none">
+                                <span class="px-3.5 py-2.5 bg-[#F8FAFC] border-l border-[#E2E8F0] text-xs font-mono font-semibold text-[#64748B] flex items-center">.airspeed.vn</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-[#0F172A] mb-1">Tên đăng nhập / Email *</label>
+                                <input type="text" id="reg-username" required placeholder="nam.nguyen" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[#0F172A] mb-1">Mật khẩu mới *</label>
+                                <input type="password" id="reg-password" required minlength="4" placeholder="Tối thiểu 4 ký tự" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition-all">
+                            Tạo Tài Khoản, Khởi Tạo Miền & Đăng Nhập Ngay
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN OPERATIONAL WORKSPACE
+    ====================================================================== -->
+    <div id="app-workspace" class="hidden min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+
+        <!-- Desktop Left Sidebar -->
+        <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-[#0F172A] text-white border-r border-slate-800 z-30">
+            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-[#1D4ED8] flex items-center justify-center font-display font-extrabold text-sm shrink-0">AS</div>
+                    <div class="min-w-0">
+                        <div class="font-display font-bold text-sm tracking-tight leading-none truncate">ASMVN PLANNING</div>
+                        <div id="sidebar-domain-label" class="text-[10px] text-blue-300 font-mono mt-0.5 truncate">planning.airspeed-vn.internal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Operational Modules -->
+            <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Điều hành Nhà máy (2W)</div>
+
+                <button onclick="switchModule('tower')" data-mod="tower" class="mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all bg-[#1D4ED8] text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                    <span>1. Tháp Điều Khiển</span>
+                </button>
+
+                <button onclick="switchModule('lsx')" data-mod="lsx" class="mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    <span>2. Quản lý LSX (Hàng loạt)</span>
+                </button>
+
+                <button onclick="switchModule('mps')" data-mod="mps" class="mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>3. Gantt Chart 1W/2W (OR)</span>
+                </button>
+
+                <button onclick="switchModule('capacity')" data-mod="capacity" class="mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span>4. Công Suất & Tự Set OT</span>
+                </button>
+
+                <button onclick="switchModule('lines')" data-mod="lines" class="mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>5. Cấu Hình Line & Nhân Sự</span>
+                </button>
+            </nav>
+
+            <!-- User & Server Info Footer -->
+            <div class="p-3 border-t border-slate-800 space-y-2.5">
+                <button onclick="openHostingModal()" class="w-full py-2 px-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 text-[11px] font-bold flex items-center justify-between transition-colors">
+                    <span>Host Server & Tên miền</span>
+                    <span>&#8599;</span>
+                </button>
+                <div class="px-3 py-2 rounded-xl bg-slate-800/80">
+                    <div id="sidebar-user-name" class="text-xs font-bold text-white truncate">Marvin (Planner)</div>
+                    <div id="sidebar-user-role" class="text-[11px] text-slate-400 truncate">Production Planning • ASMVN</div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="resetSampleData()" class="flex-1 py-2 px-2 rounded-lg bg-slate-800 hover:bg-amber-600/90 text-[11px] font-semibold text-slate-200 hover:text-white transition-colors">
+                        Reset Mẫu
+                    </button>
+                    <button onclick="logoutSession()" class="py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-red-600/90 text-[11px] font-semibold text-slate-300 hover:text-white transition-colors">
+                        Thoát
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Column -->
+        <div class="flex-1 md:pl-64 flex flex-col min-w-0">
+
+            <!-- Top Operational Header -->
+            <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="md:hidden w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-display font-extrabold text-xs shrink-0">AS</div>
+                    <div class="min-w-0">
+                        <h1 id="header-module-title" class="font-display font-bold text-sm sm:text-lg text-[#0F172A] truncate">Tháp Điều Khiển Sản Xuất (2W)</h1>
+                        <p id="header-module-sub" class="text-[11px] text-[#64748B] truncate hidden sm:block">Khung hoạch định 2 Tuần (W48–W49) • Tính theo OR (PCS/h) & Giờ công nhân sự</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <span id="live-factory-time" class="hidden xl:inline-block text-xs font-mono font-semibold text-[#64748B] bg-[#F1F5F9] px-3 py-1.5 rounded-lg border border-[#E2E8F0] tabular-nums"></span>
+                    <button onclick="openBulkLsxModal()" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold shadow-2xs transition-colors">
+                        <span>+ Tạo LSX Hàng Loạt</span>
+                    </button>
+                    <button onclick="openHostingModal()" class="md:hidden px-2.5 py-2 rounded-xl bg-blue-50 text-[#1D4ED8] text-[11px] font-bold border border-blue-200">
+                        Server
+                    </button>
+                    <button onclick="logoutSession()" class="md:hidden px-2.5 py-2 rounded-xl bg-red-50 text-red-600 text-[11px] font-bold border border-red-200">
+                        Thoát
+                    </button>
+                </div>
+            </header>
+
+            <!-- Toast Notification Banner -->
+            <div id="toast-banner" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-[#0F172A] text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-xs font-semibold flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+                <span id="toast-message">Đã cập nhật dữ liệu</span>
+            </div>
+
+            <!-- Workspace Body Container -->
+            <main class="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto space-y-6">
+
+                <!-- =========================================================
+                     MODULE 1: CONTROL TOWER DASHBOARD
+                ========================================================== -->
+                <section id="module-tower" class="mod-section space-y-5">
+                    <!-- Filter Bar -->
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs font-bold text-[#64748B] uppercase tracking-wider">Lọc dữ liệu:</span>
+                            <select id="tower-filter-line" onchange="renderControlTower()" class="px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+                                <!-- Populated dynamically from appState.lines -->
+                            </select>
+                            <select id="tower-filter-horizon" onchange="renderControlTower()" class="px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+                                <option value="2W">Cả 2 Tuần (14 ngày • W48–W49)</option>
+                                <option value="W1">Tuần 1 (Ngày 1–7 • W48)</option>
+                                <option value="W2">Tuần 2 (Ngày 8–14 • W49)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="switchModule('lines')" class="px-3 py-1.5 rounded-lg bg-[#F1F5F9] hover:bg-slate-200 text-[#0F172A] text-xs font-bold transition-colors">
+                                Thiết lập Line & Số người &rarr;
+                            </button>
+                            <button onclick="switchModule('capacity')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold transition-colors">
+                                Tự set Giờ tăng ca &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 KPI Cards -->
+                    <div id="tower-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+                    <!-- Alerts + Line Load Snapshot -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 bg-white rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                                <div>
+                                    <h2 class="font-display font-bold text-base text-[#0F172A]">Cảnh Báo Vận Hành Cần Xử Lý Ngay</h2>
+                                    <p class="text-xs text-[#64748B]">Tự động tính từ OR, giờ công nhân sự, NK/PX và hạn CRD</p>
+                                </div>
+                                <span id="tower-alert-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-[#EF4444] tabular-nums">0 cảnh báo</span>
+                            </div>
+                            <div id="tower-alerts-list" class="space-y-3"></div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-white rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                                <div>
+                                    <h2 class="font-display font-bold text-base text-[#0F172A]">Tải Giờ Công Từng Line (2W)</h2>
+                                    <p class="text-xs text-[#64748B]">So sánh Giờ công yêu cầu (SL ÷ OR) với Giờ công khả dụng</p>
+                                </div>
+                                <button onclick="switchModule('capacity')" class="text-xs font-bold text-[#1D4ED8] hover:underline">Set giờ OT &rarr;</button>
+                            </div>
+                            <div id="tower-line-bars" class="space-y-4"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     MODULE 2: MASTER LSX (BULK CREATE & BULK/OLD DELETE)
+                ========================================================== -->
+                <section id="module-lsx" class="mod-section hidden space-y-4">
+                    <!-- Controls Toolbar -->
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-3">
+                        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                            <!-- Search -->
+                            <div class="relative flex-1 max-w-md">
+                                <svg class="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                <input type="text" id="lsx-search-input" oninput="renderLsxTracker()" placeholder="Tìm Mã LSX, Part No, Khách hàng, Line..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+                            </div>
+
+                            <!-- Bulk Actions & Cleanup Toolbar -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="deleteSelectedLsx()" id="btn-delete-selected-lsx" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold shadow-2xs transition-colors">
+                                    <span>Xóa đã chọn (<span id="selected-lsx-count">0</span>)</span>
+                                </button>
+
+                                <button onclick="openCleanupOldLsxModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-red-200 bg-red-50/70 hover:bg-red-100 text-[#EF4444] text-xs font-bold transition-colors">
+                                    <span>Dọn / Xóa LSX cũ</span>
+                                </button>
+
+                                <button onclick="exportLsxCsv()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-bold transition-colors">
+                                    <span>Xuất CSV</span>
+                                </button>
+
+                                <button onclick="openCreateLsxModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#1D4ED8] text-[#1D4ED8] hover:bg-blue-50 text-xs font-bold transition-colors">
+                                    <span>+ Thêm 1 LSX</span>
+                                </button>
+
+                                <button onclick="openBulkLsxModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold shadow-sm transition-colors">
+                                    <span>+ Tạo LSX Hàng Loạt (2W)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filter Pills -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+                            <button onclick="setLsxStatusFilter('ALL')" data-lsx-filter="ALL" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F172A] text-white whitespace-nowrap">Tất cả</button>
+                            <button onclick="setLsxStatusFilter('W1')" data-lsx-filter="W1" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] whitespace-nowrap">Tuần 1 (W1)</button>
+                            <button onclick="setLsxStatusFilter('W2')" data-lsx-filter="W2" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] whitespace-nowrap">Tuần 2 (W2)</button>
+                            <button onclick="setLsxStatusFilter('Chờ vật tư')" data-lsx-filter="Chờ vật tư" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] whitespace-nowrap">Chờ vật tư</button>
+                            <button onclick="setLsxStatusFilter('Đang chạy')" data-lsx-filter="Đang chạy" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] whitespace-nowrap">Đang chạy</button>
+                            <button onclick="setLsxStatusFilter('Sẵn sàng PX')" data-lsx-filter="Sẵn sàng PX" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] whitespace-nowrap">Sẵn sàng PX</button>
+                            <button onclick="setLsxStatusFilter('Trễ hạn')" data-lsx-filter="Trễ hạn" class="lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] whitespace-nowrap">Trễ hạn</button>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Master LSX Table -->
+                    <div class="hidden md:block bg-white rounded-xl border border-[#E2E8F0] overflow-hidden shadow-2xs">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                                        <th class="py-3 px-3 w-9 text-center">
+                                            <input type="checkbox" id="select-all-lsx-checkbox" onchange="toggleSelectAllLsx(this.checked)" class="rounded border-slate-300 text-[#1D4ED8]">
+                                        </th>
+                                        <th class="py-3 px-3">Mã LSX</th>
+                                        <th class="py-3 px-3">Part No / Mô tả</th>
+                                        <th class="py-3 px-3">Khách hàng</th>
+                                        <th class="py-3 px-3 text-right">SL (PCS)</th>
+                                        <th class="py-3 px-3 text-right">OR (PCS/h)</th>
+                                        <th class="py-3 px-3 text-right">Giờ công YC</th>
+                                        <th class="py-3 px-3">Line & Bắt đầu</th>
+                                        <th class="py-3 px-3">CRD</th>
+                                        <th class="py-3 px-3">NK / PX</th>
+                                        <th class="py-3 px-3 text-right">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lsx-table-body" class="divide-y divide-[#E2E8F0] text-xs tabular-nums"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Cards -->
+                    <div id="lsx-mobile-cards" class="md:hidden space-y-3"></div>
+                </section>
+
+                <!-- =========================================================
+                     MODULE 3: GANTT CHART 1W / 2W (CALCULATED BY OR & MAN-HOURS)
+                ========================================================== -->
+                <section id="module-mps" class="mod-section hidden space-y-4">
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-display font-bold text-base text-[#0F172A]">Gantt Chart Tính Theo OR & Giờ Công Nhân Sự</h2>
+                            <p class="text-xs text-[#64748B]">Độ dài thanh LSX = <strong class="text-[#0F172A]">Giờ công yêu cầu (SL ÷ OR)</strong> chia cho <strong class="text-[#1D4ED8]">(Số người Line × Giờ làm + Giờ OT tự set)</strong>.</p>
+                        </div>
+
+                        <!-- 1-Week / 2-Week View Switcher -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex rounded-xl bg-[#F1F5F9] p-1 border border-[#E2E8F0]">
+                                <button type="button" onclick="setGanttViewMode('2W')" id="gantt-btn-2w" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1D4ED8] text-white shadow-2xs transition-all">
+                                    2 Tuần (14 ngày)
+                                </button>
+                                <button type="button" onclick="setGanttViewMode('W1')" id="gantt-btn-w1" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#0F172A] transition-all">
+                                    1 Tuần (Tuần 1)
+                                </button>
+                                <button type="button" onclick="setGanttViewMode('W2')" id="gantt-btn-w2" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#0F172A] transition-all">
+                                    1 Tuần (Tuần 2)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="flex flex-wrap items-center gap-4 px-1 text-[11px] font-semibold text-[#64748B]">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#EF4444]"></span>Đơn gấp (Urgent) / Trễ hạn</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#10B981]"></span>Đủ NK / Đang chạy</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#F59E0B]"></span>Chờ NVL (NK)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#1D4ED8]"></span>Sẵn sàng Xuất (PX)</span>
+                    </div>
+
+                    <!-- Gantt Matrix Container -->
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 overflow-x-auto">
+                        <div id="gantt-scroll-inner" class="min-w-[1150px]">
+                            <div id="gantt-header-row" class="pb-2.5 border-b border-[#E2E8F0] text-xs font-bold text-[#64748B] tabular-nums"></div>
+                            <div id="gantt-lines-container" class="divide-y divide-[#E2E8F0] mt-2 space-y-2"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     MODULE 4: CAPACITY & CUSTOM OVERTIME / WORKING HOURS
+                ========================================================== -->
+                <section id="module-capacity" class="mod-section hidden space-y-5">
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-[#0F172A]">Tự Thiết Lập Giờ Làm Việc & Giờ Tăng Ca (2 Tuần)</h2>
+                                <p class="text-xs text-[#64748B]">Công thức: <strong class="text-[#0F172A]">Giờ công khả dụng/ngày = Số người Line × (Giờ làm tiêu chuẩn + Giờ tăng ca tự set)</strong>.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-[#64748B]">Khung xem:</span>
+                                <div class="inline-flex rounded-lg bg-[#F1F5F9] p-1">
+                                    <button onclick="setCapWeekFilter('W1')" id="cap-btn-w1" class="px-3 py-1 rounded-md text-xs font-bold bg-[#0F172A] text-white">Tuần 1 (Ngày 1–7)</button>
+                                    <button onclick="setCapWeekFilter('W2')" id="cap-btn-w2" class="px-3 py-1 rounded-md text-xs font-semibold text-[#64748B]">Tuần 2 (Ngày 8–14)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Per-Line Custom Working Hours & Custom Overtime Inputs -->
+                        <div id="overtime-controls-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+                    </div>
+
+                    <!-- Capacity Heatmap Table -->
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 id="cap-matrix-title" class="font-display font-bold text-sm sm:text-base text-[#0F172A]">Ma Trận Tải Giờ Công — Tuần 1 (Giờ công yêu cầu / Giờ công khả dụng)</h3>
+                            <div class="flex items-center gap-2 text-[11px] font-semibold">
+                                <span class="px-2 py-0.5 rounded bg-blue-50 text-[#1D4ED8] border border-blue-200">&lt;85% Dư tải</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">85–100% Chuẩn</span>
+                                <span class="px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">&gt;100% Quá tải</span>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-center border-collapse min-w-[820px] tabular-nums">
+                                <thead id="capacity-heatmap-head"></thead>
+                                <tbody id="capacity-heatmap-body" class="divide-y divide-[#E2E8F0] text-xs"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     MODULE 5: LINE SETUP & HEADCOUNT CONFIGURATION
+                ========================================================== -->
+                <section id="module-lines" class="mod-section hidden space-y-5">
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 sm:p-6 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-[#0F172A]">Cấu Hình Danh Sách Line, Tên Chuyền & Số Lượng Nhân Sự</h2>
+                                <p class="text-xs text-[#64748B]">Tự thêm Line mới, đổi tên Line, chỉnh sửa số người (Headcount), giờ làm tiêu chuẩn và giờ tăng ca mặc định. Dữ liệu đồng bộ tức thì sang Gantt & Công suất.</p>
+                            </div>
+                            <button onclick="addNewLineRow()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold shadow-sm transition-colors shrink-0">
+                                <span>+ Thêm Line Mới</span>
+                            </button>
+                        </div>
+
+                        <!-- Editable Lines Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[780px] tabular-nums">
+                                <thead>
+                                    <tr class="bg-[#F8FAFC] border-y border-[#E2E8F0] text-[11px] font-bold uppercase text-[#64748B]">
+                                        <th class="py-3 px-3">Mã Line</th>
+                                        <th class="py-3 px-3">Tên Chuyền / Khu vực (Tự sửa)</th>
+                                        <th class="py-3 px-3">Số người (Headcount)</th>
+                                        <th class="py-3 px-3">Giờ làm tiêu chuẩn/ngày (h)</th>
+                                        <th class="py-3 px-3">Giờ tăng ca tự set/ngày (h)</th>
+                                        <th class="py-3 px-3">Giờ công khả dụng/ngày</th>
+                                        <th class="py-3 px-3 text-right">Xóa Line</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lines-config-tbody" class="divide-y divide-[#E2E8F0] text-xs"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Mobile Bottom Tab Bar (5 Modules) -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E2E8F0] grid grid-cols-5 py-1.5 px-1 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+            <button onclick="switchModule('tower')" data-mod="tower" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#1D4ED8] bg-blue-50/80">
+                <span class="text-[10px] font-bold">Tháp ĐK</span>
+            </button>
+            <button onclick="switchModule('lsx')" data-mod="lsx" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#64748B]">
+                <span class="text-[10px] font-semibold">LSX</span>
+            </button>
+            <button onclick="switchModule('mps')" data-mod="mps" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#64748B]">
+                <span class="text-[10px] font-semibold">Gantt 2W</span>
+            </button>
+            <button onclick="switchModule('capacity')" data-mod="capacity" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#64748B]">
+                <span class="text-[10px] font-semibold">Set OT</span>
+            </button>
+            <button onclick="switchModule('lines')" data-mod="lines" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#64748B]">
+                <span class="text-[10px] font-semibold">Set Line</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- =====================================================================
+         MODAL A: BULK CREATE LSX (Tạo LSX Hàng Loạt — Paste Excel hoặc Nhập Bảng)
+    ====================================================================== -->
+    <div id="modal-bulk-lsx" class="hidden fixed inset-0 z-50 bg-[#0F172A]/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3 shrink-0">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">Khung Hoạch Định 2 Tuần (Ngày 1 – Ngày 14)</span>
+                    <h3 class="font-display font-bold text-lg text-[#0F172A]">Tạo Lệnh Sản Xuất Hàng Loạt (Bulk LSX)</h3>
+                </div>
+                <button onclick="closeBulkLsxModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="flex gap-2 shrink-0">
+                <button type="button" onclick="switchBulkMode('paste')" id="bulk-tab-paste" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white">
+                    1. Dán từ Excel / CSV (Nhiều dòng)
+                </button>
+                <button type="button" onclick="switchBulkMode('grid')" id="bulk-tab-grid" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F1F5F9] text-[#64748B]">
+                    2. Bảng nhập nhanh 5 dòng
+                </button>
+            </div>
+
+            <!-- Mode 1: Paste Excel / CSV -->
+            <div id="bulk-panel-paste" class="space-y-3 overflow-y-auto flex-1 text-xs">
+                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-[#0F172A] space-y-1">
+                    <div class="font-bold">Định dạng cột (ngăn cách bằng dấu phẩy <code class="bg-white px-1 rounded">,</code> hoặc Tab khi copy từ Excel):</div>
+                    <div class="font-mono text-[11px] text-[#1D4ED8]">Mã LSX, Part No, Khách hàng, Số lượng (PCS), OR (PCS/giờ), Tên Line, Ngày bắt đầu (1..14), CRD (YYYY-MM-DD)</div>
+                </div>
+
+                <textarea id="bulk-paste-textarea" rows="6" class="w-full p-3 rounded-xl border border-[#E2E8F0] font-mono text-xs bg-[#F8FAFC] focus:outline-none focus:border-[#1D4ED8]">LSX-2611-015, WH-EV-9001, VinFast Supplier, 2400, 15, Line 1, 2, 2026-11-28
+LSX-2611-016, WH-ABS-402, Toyota Tsusho, 1800, 12, Line 2, 5, 2026-12-01
+LSX-2611-017, MTO-ECU-881, Denso VN, 1200, 10, Line 3, 8, 2026-12-03
+LSX-2611-018, WH-BMS-310, LG Energy Sol, 3000, 20, Line 4, 10, 2026-12-05</textarea>
+
+                <div class="flex items-center justify-between">
+                    <button type="button" onclick="previewBulkPaste()" class="px-3.5 py-2 rounded-lg bg-[#F1F5F9] hover:bg-slate-200 font-bold text-[#0F172A]">
+                        Kiểm tra & Xem trước dữ liệu
+                    </button>
+                    <span id="bulk-preview-count" class="font-bold text-[#10B981]">Sẵn sàng nhập 4 dòng</span>
+                </div>
+
+                <div id="bulk-preview-table-wrap" class="overflow-x-auto border border-[#E2E8F0] rounded-xl"></div>
+            </div>
+
+            <!-- Mode 2: Multi-Row Quick Grid -->
+            <div id="bulk-panel-grid" class="hidden space-y-3 overflow-y-auto flex-1 text-xs">
+                <div class="overflow-x-auto border border-[#E2E8F0] rounded-xl">
+                    <table class="w-full text-left border-collapse min-w-[720px]">
+                        <thead>
+                            <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[10px] font-bold uppercase text-[#64748B]">
+                                <th class="p-2">Mã LSX</th>
+                                <th class="p-2">Part No</th>
+                                <th class="p-2">Khách hàng</th>
+                                <th class="p-2">SL (PCS)</th>
+                                <th class="p-2">OR (PCS/h)</th>
+                                <th class="p-2">Line</th>
+                                <th class="p-2">Ngày BĐ (1–14)</th>
+                                <th class="p-2">CRD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulk-grid-tbody" class="divide-y divide-[#E2E8F0]"></tbody>
+                    </table>
+                </div>
+                <button type="button" onclick="appendBulkGridRow()" class="px-3 py-1.5 rounded-lg bg-[#F1F5F9] hover:bg-slate-200 font-bold text-[#0F172A]">+ Thêm dòng nhập</button>
+            </div>
+
+            <div class="pt-3 border-t border-[#E2E8F0] flex justify-end gap-2 shrink-0">
+                <button type="button" onclick="closeBulkLsxModal()" class="px-4 py-2 rounded-xl border border-[#E2E8F0] text-[#64748B] font-bold text-xs">Hủy</button>
+                <button type="button" onclick="commitBulkLsxImport()" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-xs shadow-sm">
+                    Xác nhận Thêm Tất Cả LSX vào Lịch 2W
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL B: CLEANUP / DELETE OLD LSX (Xóa LSX cũ)
+    ====================================================================== -->
+    <div id="modal-cleanup-lsx" class="hidden fixed inset-0 z-50 bg-[#0F172A]/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                <h3 class="font-display font-bold text-base text-[#0F172A]">Dọn Dẹp & Xóa Lệnh Sản Xuất Cũ</h3>
+                <button onclick="closeCleanupOldLsxModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <button type="button" onclick="deleteCompletedLsx()" class="w-full p-3.5 rounded-xl border border-[#E2E8F0] hover:border-red-300 bg-[#F8FAFC] hover:bg-red-50/50 text-left transition-all">
+                    <div class="font-bold text-sm text-[#0F172A]">1. Xóa toàn bộ LSX đã hoàn thành / Sẵn sàng PX (100%)</div>
+                    <div class="text-[#64748B] mt-0.5">Loại bỏ các lệnh đã xuất hàng xong để giải phóng bảng điều độ.</div>
+                </button>
+
+                <div class="p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5">
+                    <div class="font-bold text-sm text-[#0F172A]">2. Xóa các LSX có ngày giao CRD cũ hơn mốc ngày:</div>
+                    <div class="flex gap-2">
+                        <input type="date" id="cleanup-before-date" value="2026-11-27" class="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white font-mono">
+                        <button type="button" onclick="deleteLsxBeforeDate()" class="px-4 py-2 rounded-lg bg-[#EF4444] hover:bg-red-600 text-white font-bold">
+                            Xóa LSX cũ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeCleanupOldLsxModal()" class="px-4 py-2 rounded-lg border border-[#E2E8F0] font-bold text-[#64748B]">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL C: CREATE SINGLE LSX
+    ====================================================================== -->
+    <div id="modal-create-lsx" class="hidden fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                <h3 class="font-display font-bold text-lg text-[#0F172A]">Tạo 1 Lệnh Sản Xuất Mới (2W)</h3>
+                <button onclick="closeCreateLsxModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+            </div>
+
+            <form id="create-lsx-form" onsubmit="handleCreateLsxSubmit(event)" class="space-y-3.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Mã LSX *</label>
+                        <input type="text" id="new-lsx-code" required placeholder="LSX-2611-019" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Part Number *</label>
+                        <input type="text" id="new-lsx-part" required placeholder="WH-ABS-8840A" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-[#0F172A] mb-1">Mô tả sản phẩm *</label>
+                    <input type="text" id="new-lsx-desc" required placeholder="Bó dây cảm biến phanh ABS" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Khách hàng *</label>
+                        <input type="text" id="new-lsx-customer" required placeholder="Hino Motors VN" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Số lượng (PCS) *</label>
+                        <input type="number" id="new-lsx-qty" required min="10" step="10" value="1500" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] tabular-nums font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">OR (PCS/giờ) *</label>
+                        <input type="number" id="new-lsx-or" required min="0.5" step="0.5" value="12" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] tabular-nums font-bold text-[#1D4ED8]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Chuyền (Line)</label>
+                        <select id="new-lsx-line" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Ngày bắt đầu (2W)</label>
+                        <select id="new-lsx-startday" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Ngày CRD</label>
+                        <input type="date" id="new-lsx-crd" required value="2026-12-04" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] tabular-nums">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Trạng thái NK (NVL)</label>
+                        <select id="new-lsx-nk" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold">
+                            <option value="Đủ NVL">Đủ NVL</option>
+                            <option value="Chưa đủ">Chưa đủ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Trạng thái PX (TP)</label>
+                        <select id="new-lsx-px" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold">
+                            <option value="Chờ đóng gói">Chờ đóng gói</option>
+                            <option value="Sẵn sàng xuất">Sẵn sàng xuất</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label class="inline-flex items-center gap-2 font-bold text-[#EF4444] cursor-pointer pt-1">
+                    <input type="checkbox" id="new-lsx-urgent" class="rounded border-slate-300 text-[#EF4444]">
+                    <span>Đánh dấu Đơn gấp / Ưu tiên cao (Urgent)</span>
+                </label>
+
+                <div class="pt-3 border-t border-[#E2E8F0] flex justify-end gap-2">
+                    <button type="button" onclick="closeCreateLsxModal()" class="px-4 py-2 rounded-lg border border-[#E2E8F0] text-[#64748B] font-bold">Hủy</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold">Lưu vào Lịch 2W</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL D: EDIT LSX (OR, Quantity, Line, Start Day, NK/PX, Delete)
+    ====================================================================== -->
+    <div id="modal-edit-lsx" class="hidden fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase text-[#1D4ED8]">Điều chỉnh LSX & Output Rate (OR)</span>
+                    <h3 id="edit-lsx-title" class="font-display font-bold text-lg text-[#0F172A] font-mono">LSX-...</h3>
+                </div>
+                <button onclick="closeEditLsxModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+            </div>
+
+            <form id="edit-lsx-form" onsubmit="handleEditLsxSubmit(event)" class="space-y-3.5 text-xs">
+                <input type="hidden" id="edit-lsx-id">
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Chuyền (Line)</label>
+                        <select id="edit-lsx-line" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Ngày bắt đầu (2W)</label>
+                        <select id="edit-lsx-startday" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Số lượng (PCS)</label>
+                        <input type="number" id="edit-lsx-qty" min="10" step="10" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] tabular-nums font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">OR (PCS/giờ)</label>
+                        <input type="number" id="edit-lsx-or" min="0.5" step="0.5" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] tabular-nums font-bold text-[#1D4ED8]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Trạng thái NK (NVL)</label>
+                        <select id="edit-lsx-nk" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold">
+                            <option value="Đủ NVL">Đủ NVL</option>
+                            <option value="Chưa đủ">Chưa đủ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0F172A] mb-1">Trạng thái PX (TP)</label>
+                        <select id="edit-lsx-px" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-semibold">
+                            <option value="Chờ đóng gói">Chờ đóng gói</option>
+                            <option value="Sẵn sàng xuất">Sẵn sàng xuất</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label class="inline-flex items-center gap-2 font-bold text-[#EF4444] cursor-pointer pt-1">
+                    <input type="checkbox" id="edit-lsx-urgent" class="rounded border-slate-300 text-[#EF4444]">
+                    <span>Đánh dấu Đơn gấp / Ưu tiên cao (Urgent)</span>
+                </label>
+
+                <div class="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
+                    <button type="button" onclick="deleteSingleLsxFromEdit()" class="px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-[#EF4444] font-bold">
+                        Xóa LSX này
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeEditLsxModal()" class="px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-[#64748B] font-bold">Đóng</button>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold">Cập nhật</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL E: HOST SERVER & CUSTOM DOMAIN CONFIGURATION
+    ====================================================================== -->
+    <div id="modal-hosting" class="hidden fixed inset-0 z-50 bg-[#0F172A]/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] max-w-xl w-full p-6 shadow-2xl space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase text-[#1D4ED8]">Production Web Server & Custom Domain</span>
+                    <h3 class="font-display font-bold text-lg text-[#0F172A]">Triển Khai Server & Cấu Hình Tên Miền</h3>
+                </div>
+                <button onclick="closeHostingModal()" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+                    <label class="block font-bold text-[#0F172A]">Tên miền Workspace hiện tại (Tự đổi & lưu):</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-domain-input" class="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono font-bold text-[#1D4ED8] bg-white">
+                        <button type="button" onclick="saveCustomDomain()" class="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white font-bold">Lưu miền</button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#0F172A] text-slate-200 space-y-2 font-mono text-[11px]">
+                    <div class="text-emerald-400 font-bold"># 1. Chạy Server nội bộ nhà máy (LAN / Wi-Fi xưởng):</div>
+                    <div class="bg-slate-900 p-2 rounded border border-slate-700 select-all">npx serve -s . -l 8080  # Hoặc: python3 -m http.server 8080</div>
+                    <div class="text-blue-300 font-bold pt-1"># 2. Triển khai Cloud + Trỏ tên miền riêng (Cloudflare / Vercel / Nginx):</div>
+                    <div class="bg-slate-900 p-2 rounded border border-slate-700 text-slate-300">
+                        Đổi tên file thành <strong>index.html</strong> &rarr; Kéo thả lên Cloudflare Pages hoặc Vercel &rarr; Thêm CNAME trỏ tới <strong>planning.airspeed.vn</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeHostingModal()" class="px-4 py-2 rounded-lg bg-[#0F172A] text-white font-bold">Hoàn tất</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         APPLICATION ENGINE (2W Horizon, OR & Man-Hours, Custom Line & OT)
+    ====================================================================== -->
+    <script>
+        const STORAGE_KEY = 'ASMVN_PLANNING_OS_V5';
+        const SESSION_KEY = 'ASMVN_SESSION_USER_V5';
+        const ACCOUNTS_KEY = 'ASMVN_ACCOUNTS_V5';
+        const DOMAIN_KEY = 'ASMVN_WORKSPACE_DOMAIN_V5';
+
+        // 14-Day (2-Week: W48 & W49) Horizon Labels
+        const HORIZON_DAYS = [
+            { idx: 0, week: 'W1', short: 'T2 (23/11)', full: 'W1 • Thứ 2 (23/11)', isSun: false },
+            { idx: 1, week: 'W1', short: 'T3 (24/11)', full: 'W1 • Thứ 3 (24/11)', isSun: false },
+            { idx: 2, week: 'W1', short: 'T4 (25/11)', full: 'W1 • Thứ 4 (25/11)', isSun: false },
+            { idx: 3, week: 'W1', short: 'T5 (26/11)', full: 'W1 • Thứ 5 (26/11)', isSun: false },
+            { idx: 4, week: 'W1', short: 'T6 (27/11)', full: 'W1 • Thứ 6 (27/11)', isSun: false },
+            { idx: 5, week: 'W1', short: 'T7 (28/11)', full: 'W1 • Thứ 7 (28/11)', isSun: false },
+            { idx: 6, week: 'W1', short: 'CN (29/11)', full: 'W1 • Chủ Nhật (29/11)', isSun: true },
+            { idx: 7, week: 'W2', short: 'T2 (30/11)', full: 'W2 • Thứ 2 (30/11)', isSun: false },
+            { idx: 8, week: 'W2', short: 'T3 (01/12)', full: 'W2 • Thứ 3 (01/12)', isSun: false },
+            { idx: 9, week: 'W2', short: 'T4 (02/12)', full: 'W2 • Thứ 4 (02/12)', isSun: false },
+            { idx: 10, week: 'W2', short: 'T5 (03/12)', full: 'W2 • Thứ 5 (03/12)', isSun: false },
+            { idx: 11, week: 'W2', short: 'T6 (04/12)', full: 'W2 • Thứ 6 (04/12)', isSun: false },
+            { idx: 12, week: 'W2', short: 'T7 (05/12)', full: 'W2 • Thứ 7 (05/12)', isSun: false },
+            { idx: 13, week: 'W2', short: 'CN (06/12)', full: 'W2 • Chủ Nhật (06/12)', isSun: true }
+        ];
+
+        const DEFAULT_ROLE_PRESETS = {
+            planner: {
+                username: 'marvin.plan',
+                name: 'Marvin (Production Planner)',
+                roleLabel: 'Production Planner • Điều độ 2W',
+                badge: 'Marvin (Planner)'
+            },
+            manager: {
+                username: 'quandoc.asm',
+                name: 'Trần Minh Quân (Plant Manager)',
+                roleLabel: 'Quản đốc Xưởng • Set Line & OT',
+                badge: 'Quản đốc Xưởng'
+            },
+            warehouse: {
+                username: 'kho.nkpx',
+                name: 'Lê Thị Thu Hà (Kho NK-PX)',
+                roleLabel: 'Thủ kho • Vật tư NK & Xuất PX',
+                badge: 'Kho NK-PX'
+            }
+        };
+
+        /**
+         * Creates initial state with user-configurable Lines (headcount, standardHours, overtimeHours, sundayWork)
+         * and 14 realistic LSX orders scheduled across the 2-week (14-day) horizon with Output Rate (OR = PCS/hour).
+         */
+        function createInitialSampleState() {
+            return {
+                activeModule: 'tower',
+                lsxStatusFilter: 'ALL',
+                ganttViewMode: '2W', // '2W' | 'W1' | 'W2'
+                capWeekFilter: 'W1', // 'W1' | 'W2'
+                lines: [
+                    { id: 'L1', name: 'Line 1 — Dây cáp chính (Harness)', headcount: 18, stdHours: 8, otHours: 0, sundayWork: false },
+                    { id: 'L2', name: 'Line 2 — Ép đầu cosse & Hàn', headcount: 20, stdHours: 8, otHours: 0, sundayWork: false },
+                    { id: 'L3', name: 'Line 3 — Lắp ráp mô-đun MTO', headcount: 16, stdHours: 8, otHours: 1.5, sundayWork: false },
+                    { id: 'L4', name: 'Line 4 — Kiểm tra & Đóng gói PX', headcount: 18, stdHours: 8, otHours: 0, sundayWork: false }
+                ],
+                orders: [
+                    { id: '1', code: 'LSX-2611-001', partNo: 'WH-EVB-2401A', desc: 'Bó dây nguồn pin HV xe điện EV-B', customer: 'VinFast Supplier', qty: 3600, orRate: 12, lineId: 'L1', startDay: 0, crd: '2026-11-26', nkStatus: 'Đủ NVL', pxStatus: 'Sẵn sàng xuất', progress: 100, urgent: false, status: 'Sẵn sàng PX' },
+                    { id: '2', code: 'LSX-2611-002', partNo: 'WH-ABS-1190C', desc: 'Cụm dây cảm biến ABS trục trước', customer: 'Toyota Tsusho', qty: 5400, orRate: 10, lineId: 'L2', startDay: 0, crd: '2026-11-27', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 75, urgent: true, status: 'Đang chạy' },
+                    { id: '3', code: 'LSX-2611-003', partNo: 'MTO-ECU-7720', desc: 'Dây tín hiệu hộp điều khiển ECU MTO', customer: 'Denso VN', qty: 2400, orRate: 8, lineId: 'L3', startDay: 0, crd: '2026-11-27', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 65, urgent: false, status: 'Đang chạy' },
+                    { id: '4', code: 'LSX-2611-004', partNo: 'WH-SRS-5504B', desc: 'Bó dây túi khí SRS vô lăng', customer: 'Hyundai Kefico', qty: 3200, orRate: 10, lineId: 'L1', startDay: 2, crd: '2026-11-28', nkStatus: 'Chưa đủ', pxStatus: 'Chờ đóng gói', progress: 20, urgent: true, status: 'Chờ vật tư' },
+                    { id: '5', code: 'LSX-2611-005', partNo: 'WH-TRK-9012D', desc: 'Dây nguồn cabin xe tải nặng 15T', customer: 'Hino Motors VN', qty: 4200, orRate: 10, lineId: 'L2', startDay: 3, crd: '2026-11-29', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 50, urgent: true, status: 'Đang chạy' },
+                    { id: '6', code: 'LSX-2611-006', partNo: 'MTO-INV-3310A', desc: 'Cáp cao áp Inverter 400V (MTO)', customer: 'BorgWarner', qty: 2100, orRate: 7, lineId: 'L3', startDay: 3, crd: '2026-11-29', nkStatus: 'Chưa đủ', pxStatus: 'Chờ đóng gói', progress: 15, urgent: false, status: 'Chờ vật tư' },
+                    { id: '7', code: 'LSX-2611-007', partNo: 'WH-DOOR-4418', desc: 'Bó dây cửa trước LH/RH dòng sedan', customer: 'Thaco Auto', qty: 4500, orRate: 15, lineId: 'L1', startDay: 4, crd: '2026-11-30', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 40, urgent: false, status: 'Đang chạy' },
+                    { id: '8', code: 'LSX-2611-008', partNo: 'WH-ENG-6102E', desc: 'Bó dây khoang động cơ chịu nhiệt 150°C', customer: 'Ford Vietnam', qty: 3600, orRate: 9, lineId: 'L2', startDay: 7, crd: '2026-12-02', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 35, urgent: true, status: 'Trễ hạn' },
+                    { id: '9', code: 'LSX-2611-009', partNo: 'MTO-BMS-8205', desc: 'Dây đo cell pin BMS module (MTO)', customer: 'LG Energy Sol', qty: 3200, orRate: 16, lineId: 'L4', startDay: 0, crd: '2026-11-26', nkStatus: 'Đủ NVL', pxStatus: 'Sẵn sàng xuất', progress: 100, urgent: false, status: 'Sẵn sàng PX' },
+                    { id: '10', code: 'LSX-2611-010', partNo: 'WH-LGT-1280A', desc: 'Bó dây đèn pha LED & định vị', customer: 'Stanley Electric', qty: 5600, orRate: 14, lineId: 'L4', startDay: 3, crd: '2026-11-29', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 60, urgent: false, status: 'Đang chạy' },
+                    { id: '11', code: 'LSX-2611-011', partNo: 'WH-CHASSIS-509', desc: 'Cáp khung gầm chống rung IP67', customer: 'Yazaki EDS', qty: 4800, orRate: 12, lineId: 'L1', startDay: 8, crd: '2026-12-04', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 10, urgent: false, status: 'Đang chạy' },
+                    { id: '12', code: 'LSX-2611-012', partNo: 'MTO-SENS-2941', desc: 'Dây cảm biến Radar ADAS (MTO)', customer: 'Aptiv VN', qty: 2400, orRate: 8, lineId: 'L3', startDay: 8, crd: '2026-12-03', nkStatus: 'Chưa đủ', pxStatus: 'Chờ đóng gói', progress: 5, urgent: true, status: 'Chờ vật tư' },
+                    { id: '13', code: 'LSX-2611-013', partNo: 'WH-HVAC-7311B', desc: 'Bó dây điều hòa & quạt gió cabin', customer: 'Sanden VN', qty: 4200, orRate: 14, lineId: 'L4', startDay: 8, crd: '2026-12-04', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 25, urgent: false, status: 'Đang chạy' },
+                    { id: '14', code: 'LSX-2611-014', partNo: 'WH-PWR-9940C', desc: 'Cáp phân phối nguồn tổng xe bus', customer: 'Kim Long Motor', qty: 3000, orRate: 10, lineId: 'L2', startDay: 10, crd: '2026-12-05', nkStatus: 'Đủ NVL', pxStatus: 'Chờ đóng gói', progress: 15, urgent: false, status: 'Đang chạy' }
+                ]
+            };
+        }
+
+        let appState = loadState();
+        let selectedLsxIds = new Set();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.lines) && Array.isArray(parsed.orders)) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('Resetting state to sample:', e);
+            }
+            const fresh = createInitialSampleState();
+            saveState(fresh);
+            return fresh;
+        }
+
+        function saveState(st = appState) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function resetSampleData() {
+            appState = createInitialSampleState();
+            selectedLsxIds.clear();
+            saveState(appState);
+            renderAllModules();
+            showToast('Đã khôi phục dữ liệu mẫu 2W (4 Line & 14 LSX tính theo OR).');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+        }
+
+        // =====================================================================
+        // AUTHENTICATION, ACCOUNT REGISTRATION & DOMAIN HOSTING
+        // =====================================================================
+        function getWorkspaceDomain() {
+            return localStorage.getItem(DOMAIN_KEY) || 'planning.airspeed-vn.internal';
+        }
+
+        function setWorkspaceDomain(domainStr) {
+            const clean = (domainStr || '').trim() || 'planning.airspeed-vn.internal';
+            localStorage.setItem(DOMAIN_KEY, clean);
+            const loginDisp = document.getElementById('login-domain-display');
+            const sidebarDisp = document.getElementById('sidebar-domain-label');
+            const modalInput = document.getElementById('custom-domain-input');
+            if (loginDisp) loginDisp.textContent = clean;
+            if (sidebarDisp) sidebarDisp.textContent = clean;
+            if (modalInput) modalInput.value = clean;
+        }
+
+        function switchAuthTab(tabName) {
+            const isLogin = tabName === 'login';
+            document.getElementById('auth-panel-login').classList.toggle('hidden', !isLogin);
+            document.getElementById('auth-panel-register').classList.toggle('hidden', isLogin);
+            document.getElementById('auth-tab-login').className = isLogin
+                ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-all';
+            document.getElementById('auth-tab-register').className = !isLogin
+                ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-all';
+        }
+
+        function getCustomAccounts() {
+            try {
+                return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('reg-fullname').value.trim();
+            const role = document.getElementById('reg-role').value;
+            const sub = document.getElementById('reg-subdomain').value.trim().replace(/[^a-zA-Z0-9-]/g, '').toLowerCase() || 'asmvn-plant';
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            const domainFull = `${sub}.airspeed.vn`;
+            setWorkspaceDomain(domainFull);
+
+            const accounts = getCustomAccounts();
+            const newAcc = {
+                username,
+                password,
+                name: `${fullName} (${role})`,
+                roleLabel: `${role} • ${domainFull}`,
+                badge: fullName
+            };
+            accounts.push(newAcc);
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+
+            establishSession(newAcc, true);
+            showToast(`Đã đăng ký miền ${domainFull} & tạo tài khoản ${fullName}!`);
+        }
+
+        function quickRoleLogin(roleKey) {
+            const preset = DEFAULT_ROLE_PRESETS[roleKey];
+            if (!preset) return;
+            establishSession(preset, true);
+            showToast(`Đăng nhập thành công: ${preset.name}`);
+        }
+
+        function handleStandardLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const remember = document.getElementById('login-remember').checked;
+            const errBox = document.getElementById('login-error');
+
+            if (!username || password.length < 4) {
+                errBox.textContent = 'Vui lòng nhập tên đăng nhập và mật khẩu (tối thiểu 4 ký tự).';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const customAcc = getCustomAccounts().find(a => a.username.toLowerCase() === username.toLowerCase());
+            if (customAcc && customAcc.password !== password) {
+                errBox.textContent = 'Mật khẩu không khớp với tài khoản đã đăng ký.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            const presetMatch = Object.values(DEFAULT_ROLE_PRESETS).find(r => r.username.toLowerCase() === username.toLowerCase());
+            const userSession = customAcc || presetMatch || {
+                username,
+                name: `${username} (Planner)`,
+                roleLabel: `Vận hành • ${getWorkspaceDomain()}`,
+                badge: username
+            };
+
+            establishSession(userSession, remember);
+            showToast(`Xin chào ${userSession.name}`);
+        }
+
+        function establishSession(userObj, persist = true) {
+            const raw = JSON.stringify(userObj);
+            if (persist) localStorage.setItem(SESSION_KEY, raw);
+            else sessionStorage.setItem(SESSION_KEY, raw);
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-workspace').classList.remove('hidden');
+            document.getElementById('sidebar-user-name').textContent = userObj.name;
+            document.getElementById('sidebar-user-role').textContent = userObj.roleLabel;
+            setWorkspaceDomain(getWorkspaceDomain());
+            switchModule(appState.activeModule || 'tower');
+        }
+
+        function logoutSession() {
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            document.getElementById('app-workspace').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function openHostingModal() {
+            document.getElementById('custom-domain-input').value = getWorkspaceDomain();
+            document.getElementById('modal-hosting').classList.remove('hidden');
+        }
+
+        function closeHostingModal() {
+            document.getElementById('modal-hosting').classList.add('hidden');
+        }
+
+        function saveCustomDomain() {
+            const val = document.getElementById('custom-domain-input').value.trim();
+            if (!val) return;
+            setWorkspaceDomain(val);
+            closeHostingModal();
+            showToast(`Đã cập nhật tên miền hệ thống: ${val}`);
+        }
+
+        // =====================================================================
+        // OR (OUTPUT RATE) & MAN-HOURS CALCULATION ENGINE (2-WEEK HORIZON)
+        // =====================================================================
+        function getLineById(lineId) {
+            return appState.lines.find(l => l.id === lineId) || appState.lines[0];
+        }
+
+        /**
+         * Required Man-Hours for an LSX = Quantity (PCS) / OR (PCS/hour)
+         */
+        function getOrderRequiredManHours(order) {
+            const qty = Math.max(0, Number(order.qty) || 0);
+            const orVal = Math.max(0.1, Number(order.orRate) || 10);
+            return +(qty / orVal).toFixed(1);
+        }
+
+        /**
+         * Daily Available Man-Hours for a Line on dayIdx (0..13)
+         * = Headcount * (Standard Hours + Custom Overtime Hours)
+         */
+        function getLineDailyAvailableManHours(lineObj, dayIdx) {
+            if (!lineObj) return 0;
+            const dayInfo = HORIZON_DAYS[dayIdx];
+            if (dayInfo && dayInfo.isSun && !lineObj.sundayWork) {
+                return 0;
+            }
+            const headcount = Math.max(1, Number(lineObj.headcount) || 1);
+            const totalDailyHoursPerPerson = (Number(lineObj.stdHours) || 8) + (Number(lineObj.otHours) || 0);
+            return +(headcount * totalDailyHoursPerPerson).toFixed(1);
+        }
+
+        /**
+         * Calculates how many days (fractional, >= 0.35 day) an LSX spans based on its Required Man-Hours
+         * and the Line's Daily Available Man-Hours.
+         */
+        function getOrderSpanDays(order) {
+            const reqHours = getOrderRequiredManHours(order);
+            const lineObj = getLineById(order.lineId);
+            const dailyCapHours = Math.max(8, (Number(lineObj?.headcount) || 15) * ((Number(lineObj?.stdHours) || 8) + (Number(lineObj?.otHours) || 0)));
+            const exactDays = reqHours / dailyCapHours;
+            return Math.max(0.5, +exactDays.toFixed(2));
+        }
+
+        /**
+         * Distributes each LSX's Required Man-Hours across the 14 days starting at order.startDay
+         * according to the Line's daily available man-hours, returning a 14-element array of Demand Man-Hours.
+         */
+        function computeLine14DayDemandManHours(lineId) {
+            const demandArr = new Array(14).fill(0);
+            const lineObj = getLineById(lineId);
+            const lineOrders = appState.orders.filter(o => o.lineId === lineId);
+
+            lineOrders.forEach(o => {
+                let remainingHours = getOrderRequiredManHours(o);
+                let dayCursor = Math.max(0, Math.min(13, Number(o.startDay) || 0));
+
+                while (remainingHours > 0.01 && dayCursor < 14) {
+                    const dayAvail = getLineDailyAvailableManHours(lineObj, dayCursor);
+                    if (dayAvail <= 0) {
+                        dayCursor++;
+                        continue;
+                    }
+                    // Allocate up to 1 day's capacity (or dump remaining on last day if overflowing)
+                    const slice = dayCursor === 13 ? remainingHours : Math.min(remainingHours, dayAvail);
+                    demandArr[dayCursor] = +(demandArr[dayCursor] + slice).toFixed(1);
+                    remainingHours = +(remainingHours - slice).toFixed(1);
+                    dayCursor++;
+                }
+            });
+            return demandArr;
+        }
+
+        function getLineAvgLoadPct(lineId, weekFilter = '2W') {
+            const lineObj = getLineById(lineId);
+            if (!lineObj) return 0;
+            const demandArr = computeLine14DayDemandManHours(lineId);
+            const startIdx = weekFilter === 'W2' ? 7 : 0;
+            const endIdx = weekFilter === 'W1' ? 6 : 13;
+
+            let totalDemand = 0;
+            let totalAvail = 0;
+            for (let d = startIdx; d <= endIdx; d++) {
+                totalDemand += demandArr[d];
+                totalAvail += getLineDailyAvailableManHours(lineObj, d);
+            }
+            if (totalAvail <= 0) return 0;
+            return Math.round((totalDemand / totalAvail) * 100);
+        }
+
+        // =====================================================================
+        // MODULE NAVIGATION
+        // =====================================================================
+        const MODULE_TITLES = {
+            tower: ['Tháp Điều Khiển Sản Xuất (2W)', 'Giám sát tổng thể 14 ngày • Tải giờ công theo OR & Cảnh báo NK/PX'],
+            lsx: ['Quản Lý LSX Hàng Loạt & Dọn Dẹp LSX Cũ', 'Tạo nhiều LSX cùng lúc từ Excel, tính giờ công theo OR và xóa LSX cũ'],
+            mps: ['Gantt Chart 1W / 2W Tính Theo OR & Giờ Công', 'Chuyển đổi linh hoạt 1 Tuần / 2 Tuần • Độ dài LSX tự co giãn theo OR & giờ tăng ca'],
+            capacity: ['Cân Bằng Công Suất & Tự Set Giờ Tăng Ca', 'Tự nhập giờ làm tiêu chuẩn & giờ tăng ca (OT) từng Line cho W1 & W2'],
+            lines: ['Cấu Hình Line, Đổi Tên Chuyền & Số Nhân Sự', 'Thêm Line mới, sửa tên Line và thiết lập số người (Headcount) trực tiếp']
+        };
+
+        function switchModule(modKey) {
+            if (!MODULE_TITLES[modKey]) modKey = 'tower';
+            appState.activeModule = modKey;
+            saveState();
+
+            document.querySelectorAll('.mod-section').forEach(sec => {
+                sec.classList.toggle('hidden', sec.id !== `module-${modKey}`);
+            });
+
+            document.querySelectorAll('.mod-nav-btn').forEach(btn => {
+                const active = btn.dataset.mod === modKey;
+                btn.className = active
+                    ? 'mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all bg-[#1D4ED8] text-white'
+                    : 'mod-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white';
+            });
+
+            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+                const active = btn.dataset.mod === modKey;
+                btn.className = active
+                    ? 'mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#1D4ED8] bg-blue-50/80'
+                    : 'mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[#64748B]';
+            });
+
+            document.getElementById('header-module-title').textContent = MODULE_TITLES[modKey][0];
+            document.getElementById('header-module-sub').textContent = MODULE_TITLES[modKey][1];
+
+            renderAllModules();
+        }
+
+        function syncLineAndDaySelectOptions() {
+            const lineOptionsHtml = appState.lines.map(l => `<option value="${l.id}">${l.name} (${l.headcount} NS)</option>`).join('');
+            const dayOptionsHtml = HORIZON_DAYS.map(d => `<option value="${d.idx}">${d.full}</option>`).join('');
+
+            const towerSel = document.getElementById('tower-filter-line');
+            if (towerSel) {
+                const prev = towerSel.value || 'ALL';
+                towerSel.innerHTML = `<option value="ALL">Tất cả Chuyền (${appState.lines.length} Lines)</option>` + lineOptionsHtml;
+                if ([...towerSel.options].some(o => o.value === prev)) towerSel.value = prev;
+            }
+
+            ['new-lsx-line', 'edit-lsx-line'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const prev = el.value;
+                    el.innerHTML = lineOptionsHtml;
+                    if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
+                }
+            });
+
+            ['new-lsx-startday', 'edit-lsx-startday'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const prev = el.value;
+                    el.innerHTML = dayOptionsHtml;
+                    if (prev !== '' && [...el.options].some(o => o.value === prev)) el.value = prev;
+                }
+            });
+        }
+
+        function renderAllModules() {
+            syncLineAndDaySelectOptions();
+            renderControlTower();
+            renderLsxTracker();
+            renderGanttChart();
+            renderCapacityPlanner();
+            renderLinesConfig();
+        }
+
+        // =====================================================================
+        // 1. CONTROL TOWER RENDERER
+        // =====================================================================
+        function renderControlTower() {
+            const lineFilter = document.getElementById('tower-filter-line')?.value || 'ALL';
+            const horizonFilter = document.getElementById('tower-filter-horizon')?.value || '2W';
+
+            const filteredOrders = appState.orders.filter(o => {
+                if (lineFilter !== 'ALL' && o.lineId !== lineFilter) return false;
+                if (horizonFilter === 'W1' && o.startDay > 6) return false;
+                if (horizonFilter === 'W2' && o.startDay < 7) return false;
+                return true;
+            });
+
+            const totalOrders = filteredOrders.length;
+            const totalPcs = filteredOrders.reduce((s, o) => s + Number(o.qty || 0), 0);
+            const totalManHours = +filteredOrders.reduce((s, o) => s + getOrderRequiredManHours(o), 0).toFixed(1);
+
+            const readyCount = filteredOrders.filter(o => o.nkStatus === 'Đủ NVL' && (o.pxStatus === 'Sẵn sàng xuất' || o.progress >= 70)).length;
+            const readinessPct = totalOrders ? Math.round((readyCount / totalOrders) * 100) : 0;
+
+            const targetLines = lineFilter === 'ALL' ? appState.lines : appState.lines.filter(l => l.id === lineFilter);
+            const lineLoads = targetLines.map(l => ({
+                line: l,
+                pct: getLineAvgLoadPct(l.id, horizonFilter)
+            }));
+            const avgCapPct = lineLoads.length ? Math.round(lineLoads.reduce((a, b) => a + b.pct, 0) / lineLoads.length) : 0;
+            const atRiskCount = filteredOrders.filter(o => o.status === 'Trễ hạn' || (o.urgent && o.nkStatus === 'Chưa đủ')).length;
+
+            document.getElementById('tower-kpi-grid').innerHTML = `
+                <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-2xs tabular-nums">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Tổng LSX & Sản Lượng (${horizonFilter})</div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="font-display font-extrabold text-2xl text-[#0F172A]">${totalOrders} <span class="text-xs font-semibold text-[#64748B]">LSX</span></span>
+                        <span class="text-xs font-bold text-[#1D4ED8]">${totalPcs.toLocaleString('vi-VN')} PCS</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-[#64748B]">Tổng giờ công yêu cầu: <strong class="text-[#0F172A]">${totalManHours.toLocaleString('vi-VN')}h</strong></div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-2xs tabular-nums">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Tỷ Lệ Sẵn Sàng Xuất (NK/PX)</div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="font-display font-extrabold text-2xl text-[#10B981]">${readinessPct}%</span>
+                        <span class="text-xs font-semibold text-[#64748B]">${readyCount}/${totalOrders} lệnh đạt</span>
+                    </div>
+                    <div class="mt-2 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#10B981] rounded-full" style="width:${readinessPct}%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border ${avgCapPct > 100 ? 'border-red-300 bg-red-50/20' : 'border-[#E2E8F0]'} p-4 shadow-2xs tabular-nums">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Tải Giờ Công Trung Bình</div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="font-display font-extrabold text-2xl ${avgCapPct > 100 ? 'text-[#EF4444]' : 'text-[#0F172A]'}">${avgCapPct}%</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${avgCapPct > 100 ? 'bg-red-100 text-[#EF4444]' : 'bg-emerald-50 text-[#10B981]'}">
+                            ${avgCapPct > 100 ? 'QUÁ TẢI' : 'AN TOÀN'}
+                        </span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-[#64748B]">Tính theo số người & giờ OT tự set</div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-2xs tabular-nums">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Đơn Nguy Cơ Trễ CRD</div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="font-display font-extrabold text-2xl ${atRiskCount > 0 ? 'text-[#EF4444]' : 'text-[#10B981]'}">${atRiskCount} <span class="text-xs font-semibold text-[#64748B]">đơn</span></span>
+                        <span class="text-xs font-semibold text-[#F59E0B]">Cần xử lý ngay</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-[#64748B]">Lệnh trễ hạn hoặc đơn gấp thiếu NVL</div>
+                </div>
+            `;
+
+            // Actionable Alerts
+            const alerts = [];
+            lineLoads.forEach(({ line, pct }) => {
+                if (pct > 100) {
+                    alerts.push({
+                        severity: 'OVERLOAD',
+                        title: `${line.name} quá tải ${pct}% (${line.headcount} người)`,
+                        detail: `Giờ làm hiện tại: ${line.stdHours}h + ${line.otHours}h OT. Tăng thêm +2h OT để giải phóng tải.`,
+                        btnText: '+2h Tăng ca',
+                        action: `quickAddOvertime('${line.id}', 2)`
+                    });
+                }
+            });
+
+            filteredOrders.forEach(o => {
+                if (o.status === 'Trễ hạn' || (o.urgent && o.nkStatus === 'Chưa đủ')) {
+                    const lineObj = getLineById(o.lineId);
+                    alerts.push({
+                        severity: o.status === 'Trễ hạn' ? 'OVERLOAD' : 'PENDING',
+                        title: `${o.code} (${o.partNo}) — ${o.status === 'Trễ hạn' ? 'Trễ CRD ' + o.crd : 'Đơn gấp thiếu NVL'}`,
+                        detail: `${lineObj?.name || o.lineId} • ${o.qty.toLocaleString('vi-VN')} PCS (OR: ${o.orRate}/h = ${getOrderRequiredManHours(o)}h công)`,
+                        btnText: 'Dời +1 ngày',
+                        action: `quickShiftOrderDay('${o.id}')`
+                    });
+                }
+            });
+
+            document.getElementById('tower-alert-count').textContent = `${alerts.length} cảnh báo`;
+            const alertListEl = document.getElementById('tower-alerts-list');
+            alertListEl.innerHTML = alerts.length === 0
+                ? `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">Tất cả chuyền và LSX trong khung ${horizonFilter} đang cân bằng tốt.</div>`
+                : alerts.slice(0, 6).map(a => `
+                    <div class="p-3.5 rounded-xl border ${a.severity === 'OVERLOAD' ? 'border-red-200 bg-red-50/40' : 'border-amber-200 bg-amber-50/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="text-xs font-bold text-[#0F172A] truncate">${a.title}</div>
+                            <div class="text-[11px] text-[#64748B]">${a.detail}</div>
+                        </div>
+                        <button onclick="${a.action}" class="shrink-0 self-end sm:self-center px-3 py-1.5 rounded-lg ${a.severity === 'OVERLOAD' ? 'bg-[#EF4444]' : 'bg-[#F59E0B]'} text-white text-xs font-bold">
+                            ${a.btnText}
+                        </button>
+                    </div>
+                `).join('');
+
+            // Line Bars
+            document.getElementById('tower-line-bars').innerHTML = lineLoads.map(({ line, pct }) => {
+                const isOver = pct > 100;
+                const barColor = isOver ? 'bg-[#EF4444]' : pct >= 85 ? 'bg-[#10B981]' : 'bg-[#1D4ED8]';
+                return `
+                    <div class="space-y-1.5 tabular-nums">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-[#0F172A] truncate pr-2">${line.name} <span class="font-normal text-[#64748B]">(${line.headcount} NS • ${line.stdHours}h+${line.otHours}h OT)</span></span>
+                            <span class="font-extrabold ${isOver ? 'text-[#EF4444]' : 'text-[#10B981]'} shrink-0">${pct}%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${Math.min(100, pct)}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function quickAddOvertime(lineId, extraHours) {
+            const line = getLineById(lineId);
+            if (!line) return;
+            line.otHours = +(Number(line.otHours || 0) + extraHours).toFixed(1);
+            saveState();
+            renderAllModules();
+            showToast(`Đã cộng thêm +${extraHours}h tăng ca cho ${line.name} (Tổng OT: ${line.otHours}h/ngày).`);
+        }
+
+        function quickShiftOrderDay(orderId) {
+            const order = appState.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.startDay = Math.min(13, (Number(order.startDay) || 0) + 1);
+            if (order.status === 'Trễ hạn') order.status = 'Đang chạy';
+            saveState();
+            renderAllModules();
+            showToast(`Đã dời ${order.code} sang ${HORIZON_DAYS[order.startDay].full}.`);
+        }
+
+        // =====================================================================
+        // 2. MASTER LSX TRACKER (BULK CREATE, MULTI-SELECT DELETE & CLEANUP)
+        // =====================================================================
+        function setLsxStatusFilter(val) {
+            appState.lsxStatusFilter = val;
+            saveState();
+            renderLsxTracker();
+        }
+
+        function getFilteredOrders() {
+            const q = (document.getElementById('lsx-search-input')?.value || '').trim().toLowerCase();
+            const st = appState.lsxStatusFilter;
+            return appState.orders.filter(o => {
+                if (st === 'W1' && o.startDay > 6) return false;
+                if (st === 'W2' && o.startDay < 7) return false;
+                if (!['ALL', 'W1', 'W2'].includes(st) && o.status !== st) return false;
+                if (!q) return true;
+                const lineName = (getLineById(o.lineId)?.name || '').toLowerCase();
+                return (
+                    o.code.toLowerCase().includes(q) ||
+                    o.partNo.toLowerCase().includes(q) ||
+                    o.customer.toLowerCase().includes(q) ||
+                    lineName.includes(q)
+                );
+            });
+        }
+
+        function updateBulkSelectionUi() {
+            const count = selectedLsxIds.size;
+            const btn = document.getElementById('btn-delete-selected-lsx');
+            const countSpan = document.getElementById('selected-lsx-count');
+            if (countSpan) countSpan.textContent = count;
+            if (btn) btn.classList.toggle('hidden', count === 0);
+        }
+
+        function toggleSelectSingleLsx(orderId, checked) {
+            if (checked) selectedLsxIds.add(orderId);
+            else selectedLsxIds.delete(orderId);
+            updateBulkSelectionUi();
+        }
+
+        function toggleSelectAllLsx(checked) {
+            const visible = getFilteredOrders();
+            visible.forEach(o => {
+                if (checked) selectedLsxIds.add(o.id);
+                else selectedLsxIds.delete(o.id);
+            });
+            renderLsxTracker();
+        }
+
+        function deleteSelectedLsx() {
+            if (selectedLsxIds.size === 0) return;
+            const deletedCount = selectedLsxIds.size;
+            appState.orders = appState.orders.filter(o => !selectedLsxIds.has(o.id));
+            selectedLsxIds.clear();
+            saveState();
+            renderAllModules();
+            showToast(`Đã xóa ${deletedCount} Lệnh sản xuất được chọn.`);
+        }
+
+        function openCleanupOldLsxModal() {
+            document.getElementById('modal-cleanup-lsx').classList.remove('hidden');
+        }
+
+        function closeCleanupOldLsxModal() {
+            document.getElementById('modal-cleanup-lsx').classList.add('hidden');
+        }
+
+        function deleteCompletedLsx() {
+            const before = appState.orders.length;
+            appState.orders = appState.orders.filter(o => o.pxStatus !== 'Sẵn sàng xuất' && o.progress < 100);
+            const removed = before - appState.orders.length;
+            selectedLsxIds.clear();
+            saveState();
+            closeCleanupOldLsxModal();
+            renderAllModules();
+            showToast(`Đã dọn dẹp ${removed} LSX đã hoàn thành / Sẵn sàng PX.`);
+        }
+
+        function deleteLsxBeforeDate() {
+            const cutoff = document.getElementById('cleanup-before-date').value;
+            if (!cutoff) return;
+            const before = appState.orders.length;
+            appState.orders = appState.orders.filter(o => (o.crd || '9999-12-31') >= cutoff);
+            const removed = before - appState.orders.length;
+            selectedLsxIds.clear();
+            saveState();
+            closeCleanupOldLsxModal();
+            renderAllModules();
+            showToast(`Đã xóa ${removed} LSX cũ có ngày CRD trước ${cutoff}.`);
+        }
+
+        function renderLsxTracker() {
+            document.querySelectorAll('.lsx-filter-pill').forEach(btn => {
+                const active = btn.dataset.lsxFilter === appState.lsxStatusFilter;
+                btn.className = active
+                    ? 'lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F172A] text-white whitespace-nowrap'
+                    : 'lsx-filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] whitespace-nowrap';
+            });
+
+            updateBulkSelectionUi();
+            const list = getFilteredOrders();
+            const tbody = document.getElementById('lsx-table-body');
+            const mobCards = document.getElementById('lsx-mobile-cards');
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-xs text-[#64748B]">Không có LSX nào khớp bộ lọc hiện tại.</td></tr>`;
+                mobCards.innerHTML = `<div class="bg-white rounded-xl border border-[#E2E8F0] p-6 text-center text-xs text-[#64748B]">Không có LSX phù hợp.</div>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(o => {
+                const lineObj = getLineById(o.lineId);
+                const reqHours = getOrderRequiredManHours(o);
+                const dayLabel = HORIZON_DAYS[o.startDay]?.short || 'T2';
+                const weekTag = o.startDay < 7 ? 'W1' : 'W2';
+                const checked = selectedLsxIds.has(o.id) ? 'checked' : '';
+
+                return `
+                    <tr class="hover:bg-[#F8FAFC] transition-colors">
+                        <td class="py-3 px-3 text-center">
+                            <input type="checkbox" ${checked} onchange="toggleSelectSingleLsx('${o.id}', this.checked)" class="rounded border-slate-300 text-[#1D4ED8]">
+                        </td>
+                        <td class="py-3 px-3 font-mono font-bold text-[#0F172A] whitespace-nowrap">
+                            <div class="flex items-center gap-1">
+                                <span>${o.code}</span>
+                                ${o.urgent ? '<span class="px-1.5 py-0.5 rounded bg-red-100 text-[#EF4444] text-[9px] font-extrabold">URGENT</span>' : ''}
+                            </div>
+                            <span class="text-[10px] font-semibold text-[#64748B]">${o.status}</span>
+                        </td>
+                        <td class="py-3 px-3">
+                            <div class="font-mono font-bold text-[#1D4ED8]">${o.partNo}</div>
+                            <div class="text-[11px] text-[#64748B] max-w-[180px] truncate">${o.desc || ''}</div>
+                        </td>
+                        <td class="py-3 px-3 font-medium text-[#0F172A] whitespace-nowrap">${o.customer}</td>
+                        <td class="py-3 px-3 text-right font-bold text-[#0F172A] whitespace-nowrap">${Number(o.qty).toLocaleString('vi-VN')}</td>
+                        <td class="py-3 px-3 text-right font-bold text-[#1D4ED8] whitespace-nowrap">${o.orRate} <span class="text-[10px] font-normal text-[#64748B]">/h</span></td>
+                        <td class="py-3 px-3 text-right font-extrabold text-[#0F172A] whitespace-nowrap">${reqHours}h</td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                            <div class="font-semibold text-[#0F172A]">${lineObj ? lineObj.name.split('—')[0].trim() : o.lineId}</div>
+                            <div class="text-[10px] text-[#64748B]"><span class="font-bold text-[#1D4ED8]">${weekTag}</span> • ${dayLabel}</div>
+                        </td>
+                        <td class="py-3 px-3 font-mono text-[#0F172A] whitespace-nowrap">${o.crd}</td>
+                        <td class="py-3 px-3 whitespace-nowrap space-x-1">
+                            <button onclick="toggleOrderNk('${o.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold border ${o.nkStatus === 'Đủ NVL' ? 'bg-emerald-50 text-[#10B981] border-emerald-200' : 'bg-amber-50 text-[#F59E0B] border-amber-200'}">${o.nkStatus}</button>
+                            <button onclick="toggleOrderPx('${o.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold border ${o.pxStatus === 'Sẵn sàng xuất' ? 'bg-blue-50 text-[#1D4ED8] border-blue-200' : 'bg-slate-100 text-[#64748B] border-slate-200'}">${o.pxStatus === 'Sẵn sàng xuất' ? 'PX OK' : 'Chờ PX'}</button>
+                        </td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap">
+                            <button onclick="openEditLsxModal('${o.id}')" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] hover:border-[#1D4ED8] text-[11px] font-bold">Sửa</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            mobCards.innerHTML = list.map(o => {
+                const lineObj = getLineById(o.lineId);
+                const reqHours = getOrderRequiredManHours(o);
+                return `
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-2.5 tabular-nums">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="font-mono font-extrabold text-sm text-[#0F172A]">${o.code} ${o.urgent ? '<span class="text-[#EF4444] text-[10px]">[URGENT]</span>' : ''}</div>
+                                <div class="text-xs font-bold text-[#1D4ED8]">${o.partNo} • ${Number(o.qty).toLocaleString('vi-VN')} PCS (OR: ${o.orRate}/h &rarr; ${reqHours}h công)</div>
+                            </div>
+                            <input type="checkbox" ${selectedLsxIds.has(o.id) ? 'checked' : ''} onchange="toggleSelectSingleLsx('${o.id}', this.checked)" class="w-4 h-4 rounded border-slate-300">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-[#64748B]">
+                            <span>${lineObj ? lineObj.name.split('—')[0].trim() : o.lineId} • ${HORIZON_DAYS[o.startDay]?.short}</span>
+                            <span>CRD: <strong class="font-mono text-[#0F172A]">${o.crd}</strong></span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-1">
+                            <button onclick="toggleOrderNk('${o.id}')" class="py-1.5 rounded-lg text-[11px] font-bold border ${o.nkStatus === 'Đủ NVL' ? 'bg-emerald-50 text-[#10B981] border-emerald-200' : 'bg-amber-50 text-[#F59E0B] border-amber-200'}">${o.nkStatus}</button>
+                            <button onclick="toggleOrderPx('${o.id}')" class="py-1.5 rounded-lg text-[11px] font-bold border ${o.pxStatus === 'Sẵn sàng xuất' ? 'bg-blue-50 text-[#1D4ED8] border-blue-200' : 'bg-slate-100 text-[#64748B] border-slate-200'}">${o.pxStatus}</button>
+                            <button onclick="openEditLsxModal('${o.id}')" class="py-1.5 rounded-lg text-[11px] font-bold bg-[#0F172A] text-white">Sửa / OR</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleOrderNk(id) {
+            const o = appState.orders.find(x => x.id === id);
+            if (!o) return;
+            o.nkStatus = o.nkStatus === 'Đủ NVL' ? 'Chưa đủ' : 'Đủ NVL';
+            if (o.nkStatus === 'Chưa đủ' && o.status === 'Đang chạy') o.status = 'Chờ vật tư';
+            else if (o.nkStatus === 'Đủ NVL' && o.status === 'Chờ vật tư') o.status = 'Đang chạy';
+            saveState();
+            renderAllModules();
+            showToast(`${o.code}: NK -> ${o.nkStatus}`);
+        }
+
+        function toggleOrderPx(id) {
+            const o = appState.orders.find(x => x.id === id);
+            if (!o) return;
+            o.pxStatus = o.pxStatus === 'Sẵn sàng xuất' ? 'Chờ đóng gói' : 'Sẵn sàng xuất';
+            if (o.pxStatus === 'Sẵn sàng xuất') {
+                o.status = 'Sẵn sàng PX';
+                o.progress = 100;
+            } else if (o.status === 'Sẵn sàng PX') {
+                o.status = 'Đang chạy';
+            }
+            saveState();
+            renderAllModules();
+            showToast(`${o.code}: PX -> ${o.pxStatus}`);
+        }
+
+        function exportLsxCsv() {
+            const rows = getFilteredOrders();
+            const headers = ['Ma LSX', 'Part No', 'Khach hang', 'SL (PCS)', 'OR (PCS/h)', 'Gio cong YC', 'Line', 'Ngay bat dau', 'CRD', 'NK', 'PX', 'Trang thai'];
+            const lines = [headers.join(',')];
+            rows.forEach(o => {
+                const ln = getLineById(o.lineId)?.name || o.lineId;
+                lines.push([
+                    o.code, o.partNo, `"${o.customer}"`, o.qty, o.orRate, getOrderRequiredManHours(o),
+                    `"${ln}"`, `"${HORIZON_DAYS[o.startDay]?.full || ''}"`, o.crd, `"${o.nkStatus}"`, `"${o.pxStatus}"`, `"${o.status}"`
+                ].join(','));
+            });
+            const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ASMVN_Master_LSX_2W.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Đã xuất ${rows.length} LSX ra file CSV.`);
+        }
+
+        // =====================================================================
+        // BULK CREATE LSX MODAL (Paste Excel/CSV & Multi-Row Grid)
+        // =====================================================================
+        let currentBulkMode = 'paste';
+
+        function openBulkLsxModal() {
+            switchBulkMode('paste');
+            previewBulkPaste();
+            populateBulkGridRows();
+            document.getElementById('modal-bulk-lsx').classList.remove('hidden');
+        }
+
+        function closeBulkLsxModal() {
+            document.getElementById('modal-bulk-lsx').classList.add('hidden');
+        }
+
+        function switchBulkMode(mode) {
+            currentBulkMode = mode;
+            const isPaste = mode === 'paste';
+            document.getElementById('bulk-panel-paste').classList.toggle('hidden', !isPaste);
+            document.getElementById('bulk-panel-grid').classList.toggle('hidden', isPaste);
+            document.getElementById('bulk-tab-paste').className = isPaste
+                ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white'
+                : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F1F5F9] text-[#64748B]';
+            document.getElementById('bulk-tab-grid').className = !isPaste
+                ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white'
+                : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F1F5F9] text-[#64748B]';
+        }
+
+        function resolveLineIdFromInput(rawLineText) {
+            const clean = (rawLineText || '').trim().toLowerCase();
+            const found = appState.lines.find(l =>
+                l.id.toLowerCase() === clean ||
+                l.name.toLowerCase().includes(clean)
+            );
+            return found ? found.id : (appState.lines[0]?.id || 'L1');
+        }
+
+        function parseBulkPasteLines() {
+            const raw = document.getElementById('bulk-paste-textarea').value || '';
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const parsed = [];
+
+            lines.forEach((rowStr, idx) => {
+                const cols = rowStr.includes('\t') ? rowStr.split('\t') : rowStr.split(',');
+                if (cols.length < 2) return;
+                const code = (cols[0] || `LSX-2611-${100 + idx}`).trim();
+                const partNo = (cols[1] || 'WH-NEW-001').trim();
+                const customer = (cols[2] || 'Khách hàng MTO').trim();
+                const qty = Math.max(10, Number((cols[3] || '1000').replace(/[^0-9.]/g, '')) || 1000);
+                const orRate = Math.max(0.5, Number((cols[4] || '12').replace(/[^0-9.]/g, '')) || 12);
+                const lineId = resolveLineIdFromInput(cols[5] || 'Line 1');
+                const dayNum = Math.max(1, Math.min(14, Number((cols[6] || '1').replace(/[^0-9]/g, '')) || 1));
+                const crd = (cols[7] || '2026-12-05').trim();
+
+                parsed.push({
+                    id: `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                    code,
+                    partNo,
+                    desc: `Đơn nhập hàng loạt (${partNo})`,
+                    customer,
+                    qty,
+                    orRate,
+                    lineId,
+                    startDay: dayNum - 1,
+                    crd,
+                    nkStatus: 'Đủ NVL',
+                    pxStatus: 'Chờ đóng gói',
+                    progress: 0,
+                    urgent: false,
+                    status: 'Đang chạy'
+                });
+            });
+            return parsed;
+        }
+
+        function previewBulkPaste() {
+            const items = parseBulkPasteLines();
+            document.getElementById('bulk-preview-count').textContent = `Nhận diện hợp lệ: ${items.length} LSX`;
+            const wrap = document.getElementById('bulk-preview-table-wrap');
+            wrap.innerHTML = `
+                <table class="w-full text-left border-collapse text-[11px] tabular-nums">
+                    <thead>
+                        <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] font-bold text-[#64748B]">
+                            <th class="p-2">Mã LSX</th>
+                            <th class="p-2">Part No</th>
+                            <th class="p-2">Khách hàng</th>
+                            <th class="p-2 text-right">SL (PCS)</th>
+                            <th class="p-2 text-right">OR (/h)</th>
+                            <th class="p-2 text-right">Giờ công</th>
+                            <th class="p-2">Chuyền</th>
+                            <th class="p-2">Bắt đầu (2W)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#E2E8F0]">
+                        ${items.map(it => `
+                            <tr>
+                                <td class="p-2 font-mono font-bold">${it.code}</td>
+                                <td class="p-2 font-mono text-[#1D4ED8]">${it.partNo}</td>
+                                <td class="p-2">${it.customer}</td>
+                                <td class="p-2 text-right font-bold">${it.qty.toLocaleString('vi-VN')}</td>
+                                <td class="p-2 text-right">${it.orRate}</td>
+                                <td class="p-2 text-right font-bold text-[#10B981]">${getOrderRequiredManHours(it)}h</td>
+                                <td class="p-2">${getLineById(it.lineId)?.name.split('—')[0].trim()}</td>
+                                <td class="p-2">${HORIZON_DAYS[it.startDay]?.full}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function populateBulkGridRows() {
+            const tbody = document.getElementById('bulk-grid-tbody');
+            tbody.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                appendBulkGridRow(i);
+            }
+        }
+
+        function appendBulkGridRow(offset = 0) {
+            const tbody = document.getElementById('bulk-grid-tbody');
+            const idx = tbody.children.length + 1 + offset;
+            const nextCode = `LSX-2611-${String(appState.orders.length + tbody.children.length + 1).padStart(3, '0')}`;
+            const lineOpts = appState.lines.map(l => `<option value="${l.id}">${l.name.split('—')[0].trim()}</option>`).join('');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="p-1.5"><input type="text" class="bg-code w-28 px-2 py-1 rounded border border-[#E2E8F0] font-mono font-bold" value="${nextCode}"></td>
+                <td class="p-1.5"><input type="text" class="bg-part w-28 px-2 py-1 rounded border border-[#E2E8F0] font-mono" placeholder="WH-00${idx}"></td>
+                <td class="p-1.5"><input type="text" class="bg-cust w-28 px-2 py-1 rounded border border-[#E2E8F0]" placeholder="Khách hàng"></td>
+                <td class="p-1.5"><input type="number" class="bg-qty w-20 px-2 py-1 rounded border border-[#E2E8F0] tabular-nums" value="1500"></td>
+                <td class="p-1.5"><input type="number" step="0.5" class="bg-or w-16 px-2 py-1 rounded border border-[#E2E8F0] tabular-nums" value="12"></td>
+                <td class="p-1.5"><select class="bg-line px-2 py-1 rounded border border-[#E2E8F0] bg-white">${lineOpts}</select></td>
+                <td class="p-1.5"><input type="number" min="1" max="14" class="bg-day w-14 px-2 py-1 rounded border border-[#E2E8F0] tabular-nums" value="${Math.min(14, idx)}"></td>
+                <td class="p-1.5"><input type="date" class="bg-crd px-2 py-1 rounded border border-[#E2E8F0] tabular-nums" value="2026-12-04"></td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        function commitBulkLsxImport() {
+            let newOrders = [];
+            if (currentBulkMode === 'paste') {
+                newOrders = parseBulkPasteLines();
+            } else {
+                const rows = document.querySelectorAll('#bulk-grid-tbody tr');
+                rows.forEach((tr, idx) => {
+                    const partNo = tr.querySelector('.bg-part').value.trim();
+                    if (!partNo) return;
+                    const code = tr.querySelector('.bg-code').value.trim() || `LSX-2611-${200 + idx}`;
+                    const customer = tr.querySelector('.bg-cust').value.trim() || 'Khách hàng MTO';
+                    const qty = Math.max(10, Number(tr.querySelector('.bg-qty').value) || 1000);
+                    const orRate = Math.max(0.5, Number(tr.querySelector('.bg-or').value) || 12);
+                    const lineId = tr.querySelector('.bg-line').value;
+                    const dayNum = Math.max(1, Math.min(14, Number(tr.querySelector('.bg-day').value) || 1));
+                    const crd = tr.querySelector('.bg-crd').value || '2026-12-05';
+
+                    newOrders.push({
+                        id: `${Date.now()}-g-${idx}`,
+                        code,
+                        partNo,
+                        desc: `Lệnh tạo nhanh (${partNo})`,
+                        customer,
+                        qty,
+                        orRate,
+                        lineId,
+                        startDay: dayNum - 1,
+                        crd,
+                        nkStatus: 'Đủ NVL',
+                        pxStatus: 'Chờ đóng gói',
+                        progress: 0,
+                        urgent: false,
+                        status: 'Đang chạy'
+                    });
+                });
+            }
+
+            if (newOrders.length === 0) {
+                showToast('Vui lòng nhập ít nhất 1 dòng có đầy đủ Mã LSX và Part No.');
+                return;
+            }
+
+            appState.orders = [...newOrders, ...appState.orders];
+            saveState();
+            closeBulkLsxModal();
+            renderAllModules();
+            showToast(`Đã thêm hàng loạt ${newOrders.length} Lệnh sản xuất vào khung 2 Tuần!`);
+        }
+
+        // Single Create & Edit LSX Modals
+        function openCreateLsxModal() {
+            syncLineAndDaySelectOptions();
+            const nextNum = String(appState.orders.length + 1).padStart(3, '0');
+            document.getElementById('new-lsx-code').value = `LSX-2611-${nextNum}`;
+            document.getElementById('modal-create-lsx').classList.remove('hidden');
+        }
+
+        function closeCreateLsxModal() {
+            document.getElementById('modal-create-lsx').classList.add('hidden');
+        }
+
+        function handleCreateLsxSubmit(e) {
+            e.preventDefault();
+            const code = document.getElementById('new-lsx-code').value.trim();
+            const partNo = document.getElementById('new-lsx-part').value.trim();
+            const desc = document.getElementById('new-lsx-desc').value.trim();
+            const customer = document.getElementById('new-lsx-customer').value.trim();
+            const qty = Math.max(10, Number(document.getElementById('new-lsx-qty').value) || 1000);
+            const orRate = Math.max(0.5, Number(document.getElementById('new-lsx-or').value) || 12);
+            const lineId = document.getElementById('new-lsx-line').value;
+            const startDay = Number(document.getElementById('new-lsx-startday').value) || 0;
+            const crd = document.getElementById('new-lsx-crd').value;
+            const nkStatus = document.getElementById('new-lsx-nk').value;
+            const pxStatus = document.getElementById('new-lsx-px').value;
+            const urgent = document.getElementById('new-lsx-urgent').checked;
+
+            const status = pxStatus === 'Sẵn sàng xuất' ? 'Sẵn sàng PX' : (nkStatus === 'Chưa đủ' ? 'Chờ vật tư' : 'Đang chạy');
+            appState.orders.unshift({
+                id: String(Date.now()),
+                code, partNo, desc, customer, qty, orRate, lineId, startDay, crd,
+                nkStatus, pxStatus, progress: pxStatus === 'Sẵn sàng xuất' ? 100 : 0, urgent, status
+            });
+
+            saveState();
+            closeCreateLsxModal();
+            renderAllModules();
+            showToast(`Đã tạo ${code} (${qty} PCS, OR=${orRate}/h -> ${+(qty / orRate).toFixed(1)}h công).`);
+        }
+
+        function openEditLsxModal(orderId) {
+            syncLineAndDaySelectOptions();
+            const o = appState.orders.find(x => x.id === orderId);
+            if (!o) return;
+            document.getElementById('edit-lsx-id').value = o.id;
+            document.getElementById('edit-lsx-title').textContent = `${o.code} • ${o.partNo}`;
+            document.getElementById('edit-lsx-line').value = o.lineId;
+            document.getElementById('edit-lsx-startday').value = String(o.startDay);
+            document.getElementById('edit-lsx-qty').value = o.qty;
+            document.getElementById('edit-lsx-or').value = o.orRate;
+            document.getElementById('edit-lsx-nk').value = o.nkStatus;
+            document.getElementById('edit-lsx-px').value = o.pxStatus;
+            document.getElementById('edit-lsx-urgent').checked = Boolean(o.urgent);
+            document.getElementById('modal-edit-lsx').classList.remove('hidden');
+        }
+
+        function closeEditLsxModal() {
+            document.getElementById('modal-edit-lsx').classList.add('hidden');
+        }
+
+        function handleEditLsxSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-lsx-id').value;
+            const o = appState.orders.find(x => x.id === id);
+            if (!o) return;
+
+            o.lineId = document.getElementById('edit-lsx-line').value;
+            o.startDay = Number(document.getElementById('edit-lsx-startday').value) || 0;
+            o.qty = Math.max(10, Number(document.getElementById('edit-lsx-qty').value) || 100);
+            o.orRate = Math.max(0.5, Number(document.getElementById('edit-lsx-or').value) || 10);
+            o.nkStatus = document.getElementById('edit-lsx-nk').value;
+            o.pxStatus = document.getElementById('edit-lsx-px').value;
+            o.urgent = document.getElementById('edit-lsx-urgent').checked;
+
+            if (o.pxStatus === 'Sẵn sàng xuất') {
+                o.status = 'Sẵn sàng PX';
+                o.progress = 100;
+            } else if (o.nkStatus === 'Chưa đủ') {
+                o.status = 'Chờ vật tư';
+            } else if (o.status === 'Trễ hạn') {
+                o.status = 'Đang chạy';
+            }
+
+            saveState();
+            closeEditLsxModal();
+            renderAllModules();
+            showToast(`Đã cập nhật ${o.code}: OR=${o.orRate} PCS/h (${getOrderRequiredManHours(o)}h công).`);
+        }
+
+        function deleteSingleLsxFromEdit() {
+            const id = document.getElementById('edit-lsx-id').value;
+            const target = appState.orders.find(x => x.id === id);
+            appState.orders = appState.orders.filter(x => x.id !== id);
+            selectedLsxIds.delete(id);
+            saveState();
+            closeEditLsxModal();
+            renderAllModules();
+            showToast(`Đã xóa lệnh ${target ? target.code : ''}.`);
+        }
+
+        // =====================================================================
+        // 3. GANTT CHART 1W / 2W (CALCULATED BY OR & MAN-HOURS)
+        // =====================================================================
+        function setGanttViewMode(mode) {
+            appState.ganttViewMode = mode;
+            saveState();
+            renderGanttChart();
+        }
+
+        function renderGanttChart() {
+            const mode = appState.ganttViewMode || '2W';
+            ['2W', 'W1', 'W2'].forEach(m => {
+                const btn = document.getElementById(`gantt-btn-${m.toLowerCase()}`);
+                if (!btn) return;
+                btn.className = mode === m
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1D4ED8] text-white shadow-2xs transition-all'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#0F172A] transition-all';
+            });
+
+            const startIdx = mode === 'W2' ? 7 : 0;
+            const endIdx = mode === 'W1' ? 6 : 13;
+            const visibleDays = HORIZON_DAYS.slice(startIdx, endIdx + 1);
+            const totalCols = visibleDays.length;
+
+            const innerWrap = document.getElementById('gantt-scroll-inner');
+            innerWrap.style.minWidth = mode === '2W' ? '1280px' : '820px';
+
+            // Header Row
+            const headerRow = document.getElementById('gantt-header-row');
+            headerRow.style.display = 'grid';
+            headerRow.style.gridTemplateColumns = `210px repeat(${totalCols}, minmax(0, 1fr))`;
+            headerRow.innerHTML = `
+                <div class="px-2">Line / Nhân sự / Giờ công</div>
+                ${visibleDays.map(d => `
+                    <div class="text-center px-0.5 ${d.isSun ? 'text-amber-600' : ''}">
+                        <div class="text-[10px] text-[#1D4ED8]">${d.week}</div>
+                        <div>${d.short}</div>
+                    </div>
+                `).join('')}
+            `;
+
+            // Lines Container
+            const container = document.getElementById('gantt-lines-container');
+            container.innerHTML = appState.lines.map(line => {
+                const avgLoad = getLineAvgLoadPct(line.id, mode);
+                const dailyHoursPerPerson = (Number(line.stdHours) || 8) + (Number(line.otHours) || 0);
+                const dailyAvailManHours = +(line.headcount * dailyHoursPerPerson).toFixed(1);
+
+                // Orders on this line overlapping visible window
+                const lineOrders = appState.orders.filter(o => {
+                    if (o.lineId !== line.id) return false;
+                    const span = getOrderSpanDays(o);
+                    const oStart = Number(o.startDay) || 0;
+                    const oEnd = oStart + span;
+                    return oEnd > startIdx && oStart <= endIdx + 1;
+                });
+
+                const barsHtml = lineOrders.map(o => {
+                    const reqManHours = getOrderRequiredManHours(o);
+                    const spanDays = getOrderSpanDays(o);
+                    const oStart = Number(o.startDay) || 0;
+                    const oEnd = oStart + spanDays;
+
+                    const clampedStart = Math.max(startIdx, oStart);
+                    const clampedEnd = Math.min(endIdx + 1, oEnd);
+                    const leftPct = ((clampedStart - startIdx) / totalCols) * 100;
+                    const widthPct = Math.max(6, ((clampedEnd - clampedStart) / totalCols) * 100);
+
+                    let barBg = 'bg-[#10B981] text-white';
+                    if (o.urgent || o.status === 'Trễ hạn') barBg = 'bg-[#EF4444] text-white';
+                    else if (o.nkStatus === 'Chưa đủ' || o.status === 'Chờ vật tư') barBg = 'bg-[#F59E0B] text-[#0F172A]';
+                    else if (o.pxStatus === 'Sẵn sàng xuất') barBg = 'bg-[#1D4ED8] text-white';
+
+                    return `
+                        <button type="button" onclick="openEditLsxModal('${o.id}')" style="left: calc(${leftPct}% + 2px); width: calc(${widthPct}% - 4px);" class="h-9 rounded-lg ${barBg} px-2 text-left text-[10px] font-bold shadow-2xs hover:brightness-95 transition-all flex flex-col justify-center overflow-hidden cursor-pointer relative z-10" title="${o.code} | SL: ${o.qty} PCS | OR: ${o.orRate} PCS/h | Giờ công: ${reqManHours}h (${spanDays} ngày)">
+                            <div class="flex items-center justify-between gap-1 w-full">
+                                <span class="font-mono truncate">${o.code}</span>
+                                <span class="shrink-0 opacity-90">${reqManHours}h</span>
+                            </div>
+                            <div class="text-[9px] opacity-90 truncate">OR:${o.orRate}/h • ${Number(o.qty).toLocaleString('vi-VN')} PCS</div>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="pt-2.5 first:pt-0">
+                        <div style="display:grid; grid-template-columns: 210px 1fr;" class="gap-2 items-center">
+                            <div class="px-2.5 py-2 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] tabular-nums">
+                                <div class="font-display font-bold text-xs text-[#0F172A] truncate">${line.name}</div>
+                                <div class="text-[10px] text-[#64748B] mt-0.5">${line.headcount} NS × (${line.stdHours}h + ${line.otHours}h OT) = <strong class="text-[#0F172A]">${dailyAvailManHours}h/ngày</strong></div>
+                                <div class="text-[11px] font-extrabold ${avgLoad > 100 ? 'text-[#EF4444]' : 'text-[#10B981]'} mt-0.5">Tải ${mode}: ${avgLoad}%</div>
+                            </div>
+
+                            <div class="relative min-h-[60px] bg-[#F8FAFC]/60 rounded-lg border border-dashed border-[#E2E8F0] p-1 space-y-1.5">
+                                <div style="display:grid; grid-template-columns: repeat(${totalCols}, minmax(0, 1fr));" class="absolute inset-0 pointer-events-none">
+                                    ${visibleDays.map(d => `<div class="border-r border-slate-200/70 h-full ${d.isSun ? 'bg-amber-50/40' : ''}"></div>`).join('')}
+                                </div>
+                                ${barsHtml || '<div class="text-[11px] text-slate-400 px-2 py-4">Trống lịch trong khung thời gian này</div>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 4. CAPACITY & CUSTOM OVERTIME / WORKING HOURS PLANNER
+        // =====================================================================
+        function setCapWeekFilter(wk) {
+            appState.capWeekFilter = wk;
+            saveState();
+            renderCapacityPlanner();
+        }
+
+        function updateLineHoursField(lineId, field, rawVal) {
+            const line = getLineById(lineId);
+            if (!line) return;
+            const num = Math.max(0, Math.min(16, Number(rawVal) || 0));
+            line[field] = num;
+            saveState();
+            renderAllModules();
+            showToast(`${line.name}: Đã cập nhật ${field === 'stdHours' ? 'Giờ làm tiêu chuẩn' : 'Giờ tăng ca (OT)'} = ${num}h/ngày.`);
+        }
+
+        function toggleLineSundayWork(lineId, checked) {
+            const line = getLineById(lineId);
+            if (!line) return;
+            line.sundayWork = checked;
+            saveState();
+            renderAllModules();
+            showToast(`${line.name}: Làm việc Chủ Nhật -> ${checked ? 'BẬT' : 'TẮT'}`);
+        }
+
+        function renderCapacityPlanner() {
+            const wk = appState.capWeekFilter || 'W1';
+            document.getElementById('cap-btn-w1').className = wk === 'W1'
+                ? 'px-3 py-1 rounded-md text-xs font-bold bg-[#0F172A] text-white'
+                : 'px-3 py-1 rounded-md text-xs font-semibold text-[#64748B]';
+            document.getElementById('cap-btn-w2').className = wk === 'W2'
+                ? 'px-3 py-1 rounded-md text-xs font-bold bg-[#0F172A] text-white'
+                : 'px-3 py-1 rounded-md text-xs font-semibold text-[#64748B]';
+
+            document.getElementById('cap-matrix-title').textContent = `Ma Trận Tải Giờ Công — ${wk === 'W1' ? 'Tuần 1 (Ngày 1–7)' : 'Tuần 2 (Ngày 8–14)'} (Giờ công yêu cầu / Giờ công khả dụng)`;
+
+            // Editable Working Hours & Overtime Cards per Line
+            document.getElementById('overtime-controls-grid').innerHTML = appState.lines.map(line => {
+                const avgPct = getLineAvgLoadPct(line.id, wk);
+                const dailyManHours = +(line.headcount * ((Number(line.stdHours) || 8) + (Number(line.otHours) || 0))).toFixed(1);
+                return `
+                    <div class="p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5 tabular-nums">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-bold text-xs text-[#0F172A] truncate">${line.name}</span>
+                            <span class="text-xs font-extrabold ${avgPct > 100 ? 'text-[#EF4444]' : 'text-[#10B981]'} shrink-0">${avgPct}%</span>
+                        </div>
+                        <div class="text-[11px] text-[#64748B]">Nhân sự: <strong class="text-[#0F172A]">${line.headcount} người</strong> • Khả dụng: <strong class="text-[#1D4ED8]">${dailyManHours}h/ngày</strong></div>
+
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-white p-2 rounded-lg border border-[#E2E8F0]">
+                                <label class="block text-[10px] font-bold text-[#64748B] mb-1">Giờ làm chuẩn (h)</label>
+                                <input type="number" min="4" max="12" step="0.5" value="${line.stdHours}" onchange="updateLineHoursField('${line.id}', 'stdHours', this.value)" class="w-full px-2 py-1 rounded border border-[#E2E8F0] font-bold text-[#0F172A]">
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-[#E2E8F0]">
+                                <label class="block text-[10px] font-bold text-[#1D4ED8] mb-1">Giờ tăng ca OT (h)</label>
+                                <input type="number" min="0" max="8" step="0.5" value="${line.otHours}" onchange="updateLineHoursField('${line.id}', 'otHours', this.value)" class="w-full px-2 py-1 rounded border border-blue-300 font-extrabold text-[#1D4ED8]">
+                            </div>
+                        </div>
+
+                        <label class="flex items-center justify-between cursor-pointer bg-white px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs">
+                            <span class="font-semibold text-[#0F172A]">Làm việc Chủ Nhật</span>
+                            <input type="checkbox" ${line.sundayWork ? 'checked' : ''} onchange="toggleLineSundayWork('${line.id}', this.checked)" class="rounded text-[#1D4ED8]">
+                        </label>
+                    </div>
+                `;
+            }).join('');
+
+            // Heatmap Matrix for W1 (0..6) or W2 (7..13)
+            const startIdx = wk === 'W2' ? 7 : 0;
+            const daysSlice = HORIZON_DAYS.slice(startIdx, startIdx + 7);
+
+            document.getElementById('capacity-heatmap-head').innerHTML = `
+                <tr class="bg-[#F8FAFC] border-y border-[#E2E8F0] text-[11px] font-bold text-[#64748B] uppercase">
+                    <th class="py-2.5 px-3 text-left">Line (Nhân sự)</th>
+                    ${daysSlice.map(d => `<th class="py-2.5 px-2">${d.short}</th>`).join('')}
+                    <th class="py-2.5 px-3 text-right">TB ${wk}</th>
+                </tr>
+            `;
+
+            document.getElementById('capacity-heatmap-body').innerHTML = appState.lines.map(line => {
+                const demandArr = computeLine14DayDemandManHours(line.id);
+                const cells = daysSlice.map(d => {
+                    const reqH = demandArr[d.idx];
+                    const availH = getLineDailyAvailableManHours(line, d.idx);
+                    const pct = availH <= 0 ? (reqH > 0 ? 150 : 0) : Math.round((reqH / availH) * 100);
+
+                    let style = 'bg-blue-50/70 text-[#1D4ED8] border-blue-200';
+                    if (pct > 100) style = 'bg-red-50 text-[#EF4444] border-red-200';
+                    else if (pct >= 85) style = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                    else if (availH === 0 && reqH === 0) style = 'bg-slate-50 text-slate-400 border-slate-200';
+
+                    return `
+                        <td class="py-2 px-1.5">
+                            <div class="p-2 rounded-lg border ${style}">
+                                <div class="font-extrabold text-xs">${pct}%</div>
+                                <div class="text-[10px] opacity-85 mt-0.5">${reqH}h / ${availH}h</div>
+                            </div>
+                        </td>
+                    `;
+                }).join('');
+
+                const avgWk = getLineAvgLoadPct(line.id, wk);
+                return `
+                    <tr>
+                        <td class="py-2.5 px-3 text-left font-bold text-[#0F172A] whitespace-nowrap">
+                            <div>${line.name}</div>
+                            <div class="text-[10px] font-normal text-[#64748B]">${line.headcount} NS • ${line.stdHours}h + ${line.otHours}h OT</div>
+                        </td>
+                        ${cells}
+                        <td class="py-2.5 px-3 text-right font-extrabold ${avgWk > 100 ? 'text-[#EF4444]' : 'text-[#10B981]'}">${avgWk}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 5. LINE SETUP & HEADCOUNT CONFIGURATION MODULE
+        // =====================================================================
+        function renderLinesConfig() {
+            const tbody = document.getElementById('lines-config-tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = appState.lines.map(line => {
+                const dailyManHours = +(line.headcount * ((Number(line.stdHours) || 8) + (Number(line.otHours) || 0))).toFixed(1);
+                return `
+                    <tr class="hover:bg-[#F8FAFC]">
+                        <td class="py-3 px-3 font-mono font-bold text-[#1D4ED8]">${line.id}</td>
+                        <td class="py-3 px-3">
+                            <input type="text" value="${line.name}" onchange="updateLineConfig('${line.id}', 'name', this.value)" class="w-full min-w-[210px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] font-bold text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+                        </td>
+                        <td class="py-3 px-3">
+                            <input type="number" min="1" max="200" value="${line.headcount}" onchange="updateLineConfig('${line.id}', 'headcount', this.value)" class="w-24 px-3 py-1.5 rounded-lg border border-[#E2E8F0] font-extrabold text-[#0F172A] tabular-nums">
+                        </td>
+                        <td class="py-3 px-3">
+                            <input type="number" min="4" max="12" step="0.5" value="${line.stdHours}" onchange="updateLineConfig('${line.id}', 'stdHours', this.value)" class="w-24 px-3 py-1.5 rounded-lg border border-[#E2E8F0] font-bold text-[#0F172A] tabular-nums">
+                        </td>
+                        <td class="py-3 px-3">
+                            <input type="number" min="0" max="8" step="0.5" value="${line.otHours}" onchange="updateLineConfig('${line.id}', 'otHours', this.value)" class="w-24 px-3 py-1.5 rounded-lg border border-blue-300 font-extrabold text-[#1D4ED8] tabular-nums">
+                        </td>
+                        <td class="py-3 px-3 font-extrabold text-[#10B981] tabular-nums">${dailyManHours} giờ công / ngày</td>
+                        <td class="py-3 px-3 text-right">
+                            <button type="button" onclick="deleteLineRow('${line.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-[#EF4444] font-bold">Xóa</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateLineConfig(lineId, field, rawVal) {
+            const line = getLineById(lineId);
+            if (!line) return;
+            if (field === 'name') {
+                line.name = rawVal.trim() || line.name;
+            } else if (field === 'headcount') {
+                line.headcount = Math.max(1, Math.min(300, Number(rawVal) || 1));
+            } else if (field === 'stdHours') {
+                line.stdHours = Math.max(1, Math.min(16, Number(rawVal) || 8));
+            } else if (field === 'otHours') {
+                line.otHours = Math.max(0, Math.min(12, Number(rawVal) || 0));
+            }
+            saveState();
+            renderAllModules();
+            showToast(`Đã cập nhật cấu hình ${line.name}.`);
+        }
+
+        function addNewLineRow() {
+            const nextIdx = appState.lines.length + 1;
+            const newId = `L${Date.now().toString().slice(-3)}`;
+            appState.lines.push({
+                id: newId,
+                name: `Line ${nextIdx} — Chuyền mở rộng mới`,
+                headcount: 16,
+                stdHours: 8,
+                otHours: 0,
+                sundayWork: false
+            });
+            saveState();
+            renderAllModules();
+            showToast(`Đã thêm Line ${nextIdx} (16 nhân sự, 8h chuẩn).`);
+        }
+
+        function deleteLineRow(lineId) {
+            if (appState.lines.length <= 1) {
+                showToast('Hệ thống cần duy trì tối thiểu 1 Line sản xuất.');
+                return;
+            }
+            const fallbackLineId = appState.lines.find(l => l.id !== lineId).id;
+            appState.orders.forEach(o => {
+                if (o.lineId === lineId) o.lineId = fallbackLineId;
+            });
+            appState.lines = appState.lines.filter(l => l.id !== lineId);
+            saveState();
+            renderAllModules();
+            showToast('Đã xóa Line và tự động chuyển các LSX liên quan sang chuyền kế tiếp.');
+        }
+
+        // =====================================================================
+        // CLOCK & BOOTSTRAP
+        // =====================================================================
+        function updateClocks() {
+            const now = new Date();
+            const txt = now.toLocaleString('vi-VN', {
+                weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+            const c1 = document.getElementById('login-clock');
+            const c2 = document.getElementById('live-factory-time');
+            if (c1) c1.textContent = txt;
+            if (c2) c2.textContent = txt;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateClocks();
+            setInterval(updateClocks, 1000);
+            setWorkspaceDomain(getWorkspaceDomain());
+
+            const rawSession = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+            if (rawSession) {
+                try {
+                    establishSession(JSON.parse(rawSession), Boolean(localStorage.getItem(SESSION_KEY)));
+                    return;
+                } catch {}
+            }
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('app-workspace').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
